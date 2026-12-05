@@ -23,7 +23,7 @@ fs.writeFileSync(path.join(root,'games',g.id+'.html'),`<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:wght@400;700&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=4">
+<link rel="stylesheet" href="../css/style.css?v=5">
 ${DIAG}</head>
 <body>
 <header id="top"></header>
@@ -31,12 +31,13 @@ ${DIAG}</head>
 <main id="app"></main>
 <div id="sheet" class="sheet" hidden></div>
 <script>window.BASE='../';window.GAME=${JSON.stringify(g).replace(/</g,'\\u003c')};</script>
-<script src="../js/config.js?v=4"></script>
+<script src="../js/config.js?v=5"></script>
 <script src="../js/i18n.js"></script>
-<script src="../js/icons.js?v=4"></script>
-<script src="../js/shared.js?v=4"></script>
-<script src="../js/auth.js?v=4"></script>
-<script src="../js/game.js?v=4"></script>
+<script src="../js/icons.js?v=5"></script>
+<script src="../js/shared.js?v=5"></script>
+<script src="../js/auth.js?v=5"></script>
+<script src="../js/rewards.js?v=5"></script>
+<script src="../js/game.js?v=5"></script>
 </body>
 </html>
 `)}

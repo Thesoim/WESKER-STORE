@@ -1,4 +1,4 @@
-// بيانات الألعاب. الصور: ضعها في images/ وأدرج المسار (حتى 10 صور). بعد التعديل شغّل: node tools/build.js
+// بيانات الألعاب. كل حساب له mode واحد: "rent" (تأجير) أو "buy" (بيع) فيظهر زره فقط. الصور: ضعها في images/ وأدرج المسار (حتى 10 صور). بعد التعديل شغّل: node tools/build.js
 const GENRES={horror:{ar:"رعب",en:"Horror"},action:{ar:"أكشن",en:"Action"},adventure:{ar:"مغامرات",en:"Adventure"},souls:{ar:"سولز",en:"Souls"},sports:{ar:"رياضة",en:"Sports"},racing:{ar:"سباقات",en:"Racing"},story:{ar:"قصة",en:"Story"},openworld:{ar:"عالم مفتوح",en:"Open world"},platformer:{ar:"منصات",en:"Platformer"}};
 const GAMES=[
  {
@@ -26,13 +26,19 @@ const GAMES=[
   "images": [],
   "accounts": [
    {
-    "kind": "primary",
-    "rent": 10000,
-    "buy": 45000
+    "kind": "secondary",
+    "mode": "rent",
+    "price": 8000
    },
    {
-    "kind": "secondary",
-    "rent": 8000
+    "kind": "primary",
+    "mode": "rent",
+    "price": 10000
+   },
+   {
+    "kind": "primary",
+    "mode": "buy",
+    "price": 45000
    }
   ],
   "tags": [
@@ -66,13 +72,19 @@ const GAMES=[
   "images": [],
   "accounts": [
    {
-    "kind": "primary",
-    "rent": 15000,
-    "buy": 60000
+    "kind": "secondary",
+    "mode": "rent",
+    "price": 12000
    },
    {
-    "kind": "secondary",
-    "rent": 12000
+    "kind": "primary",
+    "mode": "rent",
+    "price": 15000
+   },
+   {
+    "kind": "primary",
+    "mode": "buy",
+    "price": 60000
    }
   ],
   "tags": [
@@ -107,8 +119,13 @@ const GAMES=[
   "accounts": [
    {
     "kind": "secondary",
-    "rent": 7000,
-    "buy": 30000
+    "mode": "rent",
+    "price": 7000
+   },
+   {
+    "kind": "secondary",
+    "mode": "buy",
+    "price": 30000
    }
   ],
   "tags": [
@@ -140,13 +157,19 @@ const GAMES=[
   "images": [],
   "accounts": [
    {
-    "kind": "primary",
-    "rent": 12000,
-    "buy": 50000
+    "kind": "secondary",
+    "mode": "rent",
+    "price": 9000
    },
    {
-    "kind": "secondary",
-    "rent": 9000
+    "kind": "primary",
+    "mode": "rent",
+    "price": 12000
+   },
+   {
+    "kind": "primary",
+    "mode": "buy",
+    "price": 50000
    }
   ],
   "tags": [
@@ -181,8 +204,13 @@ const GAMES=[
   "accounts": [
    {
     "kind": "secondary",
-    "rent": 8000,
-    "buy": 35000
+    "mode": "rent",
+    "price": 8000
+   },
+   {
+    "kind": "secondary",
+    "mode": "buy",
+    "price": 35000
    }
   ],
   "tags": [
@@ -217,8 +245,13 @@ const GAMES=[
   "accounts": [
    {
     "kind": "primary",
-    "rent": 10000,
-    "buy": 40000
+    "mode": "rent",
+    "price": 10000
+   },
+   {
+    "kind": "primary",
+    "mode": "buy",
+    "price": 40000
    }
   ],
   "tags": [
@@ -252,8 +285,13 @@ const GAMES=[
   "accounts": [
    {
     "kind": "secondary",
-    "rent": 6000,
-    "buy": 25000
+    "mode": "rent",
+    "price": 6000
+   },
+   {
+    "kind": "secondary",
+    "mode": "buy",
+    "price": 25000
    }
   ],
   "tags": [
@@ -287,7 +325,8 @@ const GAMES=[
   "accounts": [
    {
     "kind": "secondary",
-    "rent": 7000
+    "mode": "rent",
+    "price": 7000
    }
   ],
   "tags": [
@@ -325,13 +364,19 @@ const GAMES=[
   "images": [],
   "accounts": [
    {
-    "kind": "primary",
-    "rent": 12000,
-    "buy": 45000
+    "kind": "secondary",
+    "mode": "rent",
+    "price": 9000
    },
    {
-    "kind": "secondary",
-    "rent": 9000
+    "kind": "primary",
+    "mode": "rent",
+    "price": 12000
+   },
+   {
+    "kind": "primary",
+    "mode": "buy",
+    "price": 45000
    }
   ]
  },
@@ -364,13 +409,19 @@ const GAMES=[
   "images": [],
   "accounts": [
    {
-    "kind": "primary",
-    "rent": 12000,
-    "buy": 45000
+    "kind": "secondary",
+    "mode": "rent",
+    "price": 9000
    },
    {
-    "kind": "secondary",
-    "rent": 9000
+    "kind": "primary",
+    "mode": "rent",
+    "price": 12000
+   },
+   {
+    "kind": "primary",
+    "mode": "buy",
+    "price": 45000
    }
   ]
  },
@@ -403,13 +454,19 @@ const GAMES=[
   "images": [],
   "accounts": [
    {
-    "kind": "primary",
-    "rent": 12000,
-    "buy": 45000
+    "kind": "secondary",
+    "mode": "rent",
+    "price": 9000
    },
    {
-    "kind": "secondary",
-    "rent": 9000
+    "kind": "primary",
+    "mode": "rent",
+    "price": 12000
+   },
+   {
+    "kind": "primary",
+    "mode": "buy",
+    "price": 45000
    }
   ]
  }

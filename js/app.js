@@ -2,9 +2,10 @@
 window.PAGE='index';
 const F={q:'',plat:'',g:'',sort:'',mode:'',sf:false};
 function list(){let r=GAMES.filter(g=>(!F.plat||g.plat.includes(F.plat))&&(!F.g||g.tags.includes(F.g))&&g.title.toLowerCase().includes(F.q.toLowerCase()));
-  if(F.mode==='rent')r=r.filter(g=>g.accounts.some(a=>a.rent));if(F.mode==='sale')r=r.filter(g=>g.accounts.some(a=>a.buy));
+  if(F.mode)r=r.filter(g=>g.accounts.some(a=>a.mode===F.mode));
   if(F.sort==='best')r.sort((a,b)=>b.sold-a.sold);if(F.sort==='newest')r.sort((a,b)=>b.year-a.year);if(F.sort==='oldest')r.sort((a,b)=>a.year-b.year);return r}
-const cardH=g=>`<a class="card" href="${BASE}games/${g.id}.html"><img src="${cover(g)}" alt="${g.title}" loading="lazy"><span class="tag">${g.plat.join('/')}</span><button class="fav ${S.fav.includes(g.id)?'on':''}" data-fav="${g.id}" aria-label="fav">${IC.heart}</button><div class="meta"><div class="t">${g.title}</div><div class="p">${price(minP(g))}</div></div></a>`;
+const modes=g=>{const m=new Set(g.accounts.map(a=>a.mode));return [m.has('rent')&&t('modeRent'),m.has('buy')&&t('modeBuy')].filter(Boolean).join(' / ')};
+const cardH=g=>`<a class="card" href="${BASE}games/${g.id}.html"><div class="im"><img src="${cover(g)}" alt="${esc(g.title)}" loading="lazy"><span class="tag">${g.plat.join('/')}</span><span class="mb">${modes(g)}</span><button class="fav ${S.fav.includes(g.id)?'on':''}" data-fav="${g.id}" aria-label="fav">${IC.heart}</button></div><div class="meta"><div class="t">${esc(g.title)}</div><div class="p">${t('from')} ${price(minP(g))}</div></div></a>`;
 const grid=a=>a.length?`<div class="grid">${a.map(cardH).join('')}</div>`:`<p class="empty">${t('empty')}</p>`;
 const chip=(a,v,l,on)=>`<button data-${a}="${v}" class="${on?'on':''}">${l}</button>`;
 const genreChips=()=>Object.entries(GENRES).map(([k,v])=>chip('g',k,L(v),F.g===k)).join('');
@@ -13,7 +14,7 @@ const sfH=()=>`<b>${t('plat')}</b><div class="chips">${segH()}</div><b>${t('seri
 function refresh(){$('#res').innerHTML=grid(list());const s=$('.seg');if(s)s.innerHTML=segH();const p=$('#sf');if(p)p.innerHTML=sfH();
   const pop=$('#pop');if(pop)pop.hidden=!!(F.q||F.plat||F.g||F.sort||F.mode)}
 function filterSheet(){open(`<h2 style="margin-top:0">${t('filter')}</h2><b>${t('sort')}</b><div class="chips">${chip('f','sort:best',t('best'),F.sort==='best')}${chip('f','sort:newest',t('newest'),F.sort==='newest')}${chip('f','sort:oldest',t('oldest'),F.sort==='oldest')}</div>
-  <b>${t('type')}</b><div class="chips">${chip('f','mode:rent',t('rent'),F.mode==='rent')}${chip('f','mode:sale',t('sale'),F.mode==='sale')}</div>
+  <b>${t('type')}</b><div class="chips">${chip('f','mode:rent',t('rent'),F.mode==='rent')}${chip('f','mode:buy',t('sale'),F.mode==='buy')}</div>
   <b>${t('plat')}</b><div class="chips">${segH()}</div><b>${t('series')}</b><div class="chips">${genreChips()}</div>
   <div style="display:flex;gap:8px"><button class="btn red" style="flex:1" data-close>${t('apply')}</button><button class="btn" data-act="reset">${t('reset')}</button></div>`)}
 function view(){chrome();const A=$('#app'),r=S.route;

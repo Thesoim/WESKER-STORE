@@ -1,46 +1,32 @@
-// تسجيل الدخول/الإنشاء بالهاتف + OTP عبر واتساب.
-// بدون CONFIG.API_URL يعمل بوضع تجريبي محلي (غير آمن، للعرض فقط). للإنتاج شغّل backend/server.js.
+// تسجيل الدخول عبر Google الرسمي (Google Identity Services) + اسم مستخدم + رقم حساب تلقائي.
+// مع CONFIG.API_URL: يتحقق الخادم من توكن Google ويعطي رقماً تسلسلياً. بدونه: وضع محلي على الجهاز.
 const AUTH={
-  cc:'+964',
-  async api(path,body){
-    if(!CONFIG.API_URL)return AUTH.demo(path,body);
-    const r=await fetch(CONFIG.API_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  async api(path,body,token){
+    const r=await fetch(CONFIG.API_URL+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'error');return j},
-  demo(path,b){return new Promise((res,rej)=>setTimeout(()=>{
-    if(path==='/auth/send-otp'){const code=String(Math.floor(100000+Math.random()*900000));sessionStorage.setItem('otp',JSON.stringify({p:b.phone,code,exp:Date.now()+3e5}));return res({demo:true,code})}
-    const o=JSON.parse(sessionStorage.getItem('otp')||'null');if(!o||o.p!==b.phone||o.exp<Date.now()||o.code!==b.code)return rej(new Error('bad'));
-    sessionStorage.removeItem('otp');res({token:'demo-'+Date.now(),name:b.name||''})},500))},
-  phone(raw,cc){const d=raw.replace(/\D/g,'').replace(/^0+/,'');return d.length>=8&&d.length<=11?cc+d:null},
-  show(){const u=ls.get('user',null);if(u)return AUTH.account(u);AUTH.form('login')},
-  account(u){open(`<h2 style="margin-top:0">${t('account')}</h2><div class="rows"><div><b>${t('name')}:</b> ${u.name||'-'}</div><div dir="ltr" style="text-align:start"><b>${t('phone')}:</b> ${u.phone}</div></div><button class="btn wa" data-out>${IC.out}${t('logout')}</button>`);
-    $('[data-out]').onclick=()=>{ls.set('user',null);close(true);chrome()}},
-  form(mode,err=''){
-    open(`<div class="tabs"><button data-m="login" class="${mode==='login'?'on':''}">${t('login')}</button><button data-m="register" class="${mode==='register'?'on':''}">${t('register')}</button></div>
-    ${mode==='register'?`<div class="fld n"><input id="an" placeholder="${t('name')}" autocomplete="name"></div>`:''}
-    <div class="fld"><select id="cc">${['+964','+966','+971','+962','+965','+20','+90'].map(c=>`<option ${c===AUTH.cc?'selected':''}>${c}</option>`).join('')}</select><input id="ap" type="tel" inputmode="numeric" placeholder="7XX XXX XXXX" autocomplete="tel-national"></div>
-    <div class="err" id="er">${err}</div><button class="btn red wa" id="go">${IC.wa}${t('sendOtp')}</button>`);
-    document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>AUTH.form(b.dataset.m));
-    $('#go').onclick=async()=>{const name=mode==='register'?$('#an').value.trim():'';AUTH.cc=$('#cc').value;const phone=AUTH.phone($('#ap').value,AUTH.cc);
-      if(mode==='register'&&name.length<2)return $('#er').textContent=t('badName');if(!phone)return $('#er').textContent=t('badPhone');
-      const b=$('#go');b.disabled=true;$('#er').textContent=t('wait');
-      try{const r=await AUTH.api('/auth/send-otp',{phone,mode});AUTH.otp(phone,name,mode,r)}catch(e){b.disabled=false;$('#er').textContent=e.message==='error'?t('badOtp'):e.message}}},
-  otp(phone,name,mode,r){
-    open(`<h2 style="margin-top:0">${t('otpTitle')}</h2><p class="p">${t('otpSent')} <b dir="ltr">${phone}</b></p>
-    ${r&&r.demo?`<div class="note">${t('demo')} <b dir="ltr">${r.code}</b></div>`:''}
-    <div class="otp">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" ${i===0?'autocomplete="one-time-code"':''} aria-label="${i+1}">`).join('')}</div>
-    <div class="err" id="er"></div><button class="btn red wa" id="vf" disabled>${t('verify')}</button>
-    <div class="line" style="border:0"><button class="btn" id="rs" disabled></button><button class="btn" id="ed">${t('edit')}</button></div>`);
-    const ins=[...document.querySelectorAll('.otp input')];const code=()=>ins.map(i=>i.value).join('');
-    const upd=()=>{$('#vf').disabled=code().length<6};
-    ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&ins[i+1])ins[i+1].focus();upd();if(code().length===6)$('#vf').click()};
-      el.onkeydown=e=>{if(e.key==='Backspace'&&!el.value&&ins[i-1]){ins[i-1].focus()}};
-      el.onpaste=e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();[...d].forEach((c,k)=>ins[k].value=c);ins[Math.min(d.length,5)].focus();upd();if(d.length===6)$('#vf').click()}});
-    ins[0].focus();
-    let n=60;const rs=$('#rs');const tick=()=>{if($('#sheet').hidden||!rs.isConnected)return clearInterval(tm);if(n>0){rs.disabled=true;rs.textContent=`${t('resendIn')} ${n--}${t('sec')}`}else{rs.disabled=false;rs.textContent=t('resend');clearInterval(tm)}};
-    const tm=setInterval(tick,1000);tick();
-    rs.onclick=async()=>{rs.disabled=true;try{const x=await AUTH.api('/auth/send-otp',{phone,mode});AUTH.otp(phone,name,mode,x)}catch(e){$('#er').textContent=e.message}};
-    $('#ed').onclick=()=>AUTH.form(mode);
-    $('#vf').onclick=async()=>{const b=$('#vf');if(b.disabled)return;b.disabled=true;
-      try{const x=await AUTH.api('/auth/verify-otp',{phone,code:code(),name,mode});ls.set('user',{name:x.name||name||phone,phone,token:x.token});close(true);chrome();window.onRoute&&window.onRoute()}
-      catch(e){$('#er').textContent=t('badOtp');ins.forEach(i=>i.value='');ins[0].focus();upd()}}}
+  hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0},
+  decode(j){const b=j.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))},
+  show(){const u=ls.get('user',null);u?AUTH.account(u):AUTH.login()},
+  loadGsi(){return new Promise((ok,no)=>{if(window.google&&google.accounts)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)})},
+  login(){
+    open(`<h2 style="margin-top:0">${t('login')}</h2><p class="p" style="margin:8px 0 14px">${t('gTxt')}</p><div id="gbtn" class="gwrap"></div>${CONFIG.GOOGLE_CLIENT_ID?'':`<div class="note">${t('gSetup')}</div><button class="btn wa" id="demo">${IC.user}${t('demoLogin')}</button>`}`);
+    if(CONFIG.GOOGLE_CLIENT_ID){AUTH.loadGsi().then(()=>{google.accounts.id.initialize({client_id:CONFIG.GOOGLE_CLIENT_ID,callback:AUTH.onCred});google.accounts.id.renderButton($('#gbtn'),{theme:'filled_black',size:'large',shape:'pill',text:'continue_with',width:280,locale:S.lang})}).catch(()=>{$('#gbtn').textContent=t('gFail')})}
+    else $('#demo').onclick=()=>{let k=ls.get('demosub',null);if(!k){k='demo-'+Math.random().toString(36).slice(2,10);ls.set('demosub',k)}AUTH.local(k,'','','')}},
+  async onCred(res){try{
+    if(CONFIG.API_URL){const r=await AUTH.api('/auth/google',{credential:res.credential});AUTH.done({id:r.user.id,name:r.user.name,picture:r.user.picture,token:r.token},!r.user.name,r.user.suggest)}
+    else{const c=AUTH.decode(res.credential);if(c.aud!==CONFIG.GOOGLE_CLIENT_ID||c.exp*1000<Date.now())throw 0;AUTH.local(c.sub,c.picture||'',c.given_name||c.name||'')}
+  }catch(e){toast(t('gFail'))}},
+  local(sub,pic,sug){const P=ls.get('profiles',{});const p=P[sub]||{id:'WK-'+(100000+AUTH.hash(sub)%900000),name:''};AUTH.sub=sub;AUTH.done({id:p.id,name:p.name,picture:pic},!p.name,sug)},
+  done(u,need,sug){need?AUTH.name(u,sug):AUTH.save(u)},
+  save(u){ls.set('user',u);close(true);chrome();window.onRoute&&window.onRoute();toast(t('welcome')+' '+u.name)},
+  name(u,sug){
+    open(`<h2 style="margin-top:0">${t('chooseName')}</h2><p class="p">${t('nameHint')}</p><div class="fld n"><input id="nm" maxlength="20" value="${esc(sug||'')}" autocomplete="off"></div><div class="rows"><div><b>${t('yourId')}:</b> <span dir="ltr">${esc(u.id)}</span></div></div><div class="err" id="er"></div><button class="btn red wa" id="sv">${t('saveName')}</button>`);
+    $('#sv').onclick=async()=>{const n=$('#nm').value.trim();if(!/^[\p{L}\p{N} _.-]{3,20}$/u.test(n))return $('#er').textContent=t('badName');
+      try{if(CONFIG.API_URL)await AUTH.api('/me/name',{name:n},u.token);else{const P=ls.get('profiles',{});P[AUTH.sub]={id:u.id,name:n};ls.set('profiles',P)}u.name=n;AUTH.save(u)}
+      catch(e){$('#er').textContent=e.message==='taken'?t('nameTaken'):t('badName')}}},
+  account(u){
+    open(`<div class="acct">${safeImg(u.picture)?`<img class="av big" src="${safeImg(u.picture)}" referrerpolicy="no-referrer" alt="">`:`<span class="av big">${esc((u.name||'?')[0])}</span>`}<div><b style="font-size:18px">${esc(u.name)}</b><div class="p" dir="ltr" style="text-align:start">${esc(u.id)} <button class="cp" data-cp aria-label="${t('copy')}">${IC.copy}</button></div></div></div>
+    <button class="btn wa" data-act="rewards">${IC.gift}${t('rewards')}</button><button class="btn wa" id="lo">${IC.out}${t('logout')}</button>`);
+    $('[data-cp]').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(u.id);toast(t('copied'))};
+    $('#lo').onclick=()=>{ls.set('user',null);close(true);chrome();window.onRoute&&window.onRoute()}}
 };
