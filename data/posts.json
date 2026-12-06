@@ -1,6 +1,41 @@
 {
- "updated": 1796595712128,
+ "updated": 1796595960416,
  "posts": [
+  {
+   "id": "pmxceugadoya",
+   "title": "Onimusha way of the sword",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxceugadoya/mxceugae0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 10000,
+     "sale": null,
+     "status": "reserved",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796595959850,
+   "updated": 1796595959850,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxceoxlsgtn",
    "title": "Resident Evil 2 + 3 remake",
