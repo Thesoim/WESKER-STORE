@@ -1,6 +1,43 @@
 {
- "updated": 1796600402175,
+ "updated": 1796600723453,
  "posts": [
+  {
+   "id": "pmxchoiw7dmq",
+   "title": "Ghost of Yotei",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "مغامرات"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxchoiw7dmq/mxchoiw70.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 10000,
+     "sale": null,
+     "status": "reserved",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796600722687,
+   "updated": 1796600722687,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxchhnbi7fo",
    "title": "Horizon Zero Dawn™ Complete Edition",
