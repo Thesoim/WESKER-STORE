@@ -1,6 +1,43 @@
 {
- "updated": 1796596692370,
+ "updated": 1796596760610,
  "posts": [
+  {
+   "id": "pmxcfblfc8nv",
+   "title": "Death Stranding 2",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "مغامرات"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "20 يوم",
+   "images": [
+    "images/posts/pmxcfblfc8nv/mxcfblfc0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 9000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796596759898,
+   "updated": 1796596759898,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcfa5c7p9t",
    "title": "Dead Space Remake9",
