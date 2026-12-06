@@ -1,6 +1,43 @@
 {
- "updated": 1796597779093,
+ "updated": 1796598023925,
  "posts": [
+  {
+   "id": "pmxcg2oqcgz9",
+   "title": "Split Fiction",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "Co op"
+   ],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "20 يوم",
+   "images": [
+    "images/posts/pmxcg2oqcgz9/mxcg2oqc0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796598023240,
+   "updated": 1796598023240,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcfxfj03e4",
    "title": "silent hill 2 remake",
