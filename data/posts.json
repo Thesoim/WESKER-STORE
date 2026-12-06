@@ -1,5 +1,5 @@
 {
- "updated": 1796596201707,
+ "updated": 1796596210981,
  "posts": [
   {
    "id": "pmxcezm9n2zj",
@@ -47,7 +47,7 @@
    "genres": [
     "سولز"
    ],
-   "arabic": true,
+   "arabic": false,
    "story": ".",
    "note": "",
    "color": "#c4121a",
@@ -72,7 +72,7 @@
     }
    ],
    "created": 1796596127893,
-   "updated": 1796596127893,
+   "updated": 1796596210354,
    "by": "Thesoim"
   },
   {
