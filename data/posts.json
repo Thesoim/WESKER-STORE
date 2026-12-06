@@ -1,6 +1,43 @@
 {
- "updated": 1796595539600,
+ "updated": 1796595702804,
  "posts": [
+  {
+   "id": "pmxceoxlsgtn",
+   "title": "Resident Evil 2 + 3 remake",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "رعب"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "20 يوم",
+   "images": [
+    "images/posts/pmxceoxlsgtn/mxceoxls0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796595702092,
+   "updated": 1796595702092,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcelfmwq2f",
    "title": "WOLVERINE",
