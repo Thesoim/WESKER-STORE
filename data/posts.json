@@ -1,5 +1,5 @@
 {
- "updated": 1796598023925,
+ "updated": 1796598108936,
  "posts": [
   {
    "id": "pmxcg2oqcgz9",
@@ -851,7 +851,9 @@
     "PS5",
     "PS4"
    ],
-   "genres": [],
+   "genres": [
+    "انمي"
+   ],
    "arabic": false,
    "story": ".",
    "note": "",
@@ -877,7 +879,7 @@
     }
    ],
    "created": 1796593208127,
-   "updated": 1796593208127,
+   "updated": 1796598107109,
    "by": "Thesoim"
   },
   {
