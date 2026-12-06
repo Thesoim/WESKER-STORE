@@ -1,5 +1,5 @@
 {
- "updated": 1796585903719,
+ "updated": 1796586319922,
  "posts": [
   {
    "id": "pmxc8r5pmcvd",
@@ -43,7 +43,9 @@
    "platform": [
     "PS5"
    ],
-   "genres": [],
+   "genres": [
+    "مغامرات"
+   ],
    "arabic": false,
    "story": ".",
    "note": "",
@@ -69,7 +71,7 @@
     }
    ],
    "created": 1796584679765,
-   "updated": 1796584679765,
+   "updated": 1796586318099,
    "by": "Thesoim"
   },
   {
