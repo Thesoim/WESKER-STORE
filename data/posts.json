@@ -1,6 +1,44 @@
 {
- "updated": 1796591308102,
+ "updated": 1796591958814,
  "posts": [
+  {
+   "id": "pmxccgp1x7s2",
+   "title": "Resident Evil biohazard + gold editon",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "رعب"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "20 يوم",
+   "images": [
+    "images/posts/pmxccgp1x7s2/mxccgp1x0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796591958012,
+   "updated": 1796591958012,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcc2r163eo",
    "title": "Phantom Blade Zero",
