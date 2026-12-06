@@ -1,6 +1,44 @@
 {
- "updated": 1796586319922,
+ "updated": 1796586574662,
  "posts": [
+  {
+   "id": "pmxc99a3klar",
+   "title": "EA SPORTS FC™ 27 Standard",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "رياضة"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25 يوم",
+   "images": [
+    "images/posts/pmxc99a3klar/mxc99a3k0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 6000,
+     "sale": null,
+     "status": "reserved",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796586573919,
+   "updated": 1796586573919,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxc8r5pmcvd",
    "title": "Call of Duty: Modern Warfare III",
