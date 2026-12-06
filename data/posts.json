@@ -1,6 +1,43 @@
 {
- "updated": 1796596128589,
+ "updated": 1796596201707,
  "posts": [
+  {
+   "id": "pmxcezm9n2zj",
+   "title": "Resonance: A Plague Tale Legacy",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "مغامرات"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxcezm9n2zj/mxcezm9o0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 10000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796596200996,
+   "updated": 1796596200996,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcey21gde2",
    "title": "Mortal Shell II",
