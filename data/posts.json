@@ -1,6 +1,43 @@
 {
- "updated": 1796596493852,
+ "updated": 1796596586307,
  "posts": [
+  {
+   "id": "pmxcf7uxkf4m",
+   "title": "Alan Wake 2 Deluxe Edition",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "رعب"
+   ],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "20 يوم",
+   "images": [
+    "images/posts/pmxcf7uxkf4m/mxcf7uxk0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796596585625,
+   "updated": 1796596585625,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcf5w2ncsp",
    "title": "God of War",
