@@ -1,6 +1,41 @@
 {
- "updated": 1796589834735,
+ "updated": 1796590442467,
  "posts": [
+  {
+   "id": "pmxcbk6thfb1",
+   "title": "TEKKEN 8",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25 يوم",
+   "images": [
+    "images/posts/pmxcbk6thfb1/mxcbk6th0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796590441850,
+   "updated": 1796590441850,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcb750xy9k",
    "title": "The last of us 1 remake deluxe edition + All DLC",
