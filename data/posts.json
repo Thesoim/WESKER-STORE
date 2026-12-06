@@ -1,6 +1,43 @@
 {
- "updated": 1796600985229,
+ "updated": 1796601195429,
  "posts": [
+  {
+   "id": "pmxchynkac62",
+   "title": "Dying Light: The Beast",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "رعب"
+   ],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxchynkac62/mxchynka0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 9000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796601194831,
+   "updated": 1796601194831,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxchu54xqp9",
    "title": "Cyberpunk 2077",
