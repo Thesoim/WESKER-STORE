@@ -1,33 +1,6 @@
 {
- "updated": 1796582137097,
+ "updated": 1796582143961,
  "posts": [
-  {
-   "id": "s4tlou",
-   "title": "The Last of Us Part I",
-   "platform": [
-    "PS4"
-   ],
-   "genres": [
-    "رعب",
-    "قصة"
-   ],
-   "arabic": true,
-   "story": "رحلة جويل وإيلي في عالم مدمر.",
-   "note": "",
-   "color": "#c4121a",
-   "rentTime": "14-16 ساعة",
-   "images": [],
-   "accounts": [
-    {
-     "kind": "secondary",
-     "rent": 8000,
-     "sale": 35000,
-     "status": "available"
-    }
-   ],
-   "created": 1796404371807,
-   "sample": true
-  },
   {
    "id": "s5er",
    "title": "Elden Ring",
