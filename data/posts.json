@@ -1,6 +1,41 @@
 {
- "updated": 1796598950565,
+ "updated": 1796599026784,
  "posts": [
+  {
+   "id": "pmxcgo6m7low",
+   "title": "SILENT HILL f Deluxe Edition",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxcgo6m7low/mxcgo6m70.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 9000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796599026130,
+   "updated": 1796599026130,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcgmjdpkt9",
    "title": "Grand Theft Auto V",
