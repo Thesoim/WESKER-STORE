@@ -1,40 +1,6 @@
 {
- "updated": 1796577171807,
+ "updated": 1796582101971,
  "posts": [
-  {
-   "id": "s5astro",
-   "title": "Astro Bot",
-   "platform": [
-    "PS5"
-   ],
-   "genres": [
-    "مغامرات",
-    "منصات"
-   ],
-   "arabic": true,
-   "story": "روبوت صغير ينقذ طاقمه المبعثر عبر عوالم مليئة بالمفاجآت.",
-   "note": "",
-   "color": "#c4121a",
-   "rentTime": "10-12 ساعة",
-   "images": [],
-   "accounts": [
-    {
-     "kind": "primary",
-     "rent": 10000,
-     "sale": 45000,
-     "status": "available"
-    },
-    {
-     "kind": "secondary",
-     "rent": 8000,
-     "sale": null,
-     "status": "reserved",
-     "until": 1796595171807
-    }
-   ],
-   "created": 1796577171807,
-   "sample": true
-  },
   {
    "id": "s5gow",
    "title": "God of War Ragnarök",
