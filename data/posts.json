@@ -1,6 +1,44 @@
 {
- "updated": 1796601373893,
+ "updated": 1796601474599,
  "posts": [
+  {
+   "id": "pmxci4msfqaj",
+   "title": "It takes two",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "Co-op"
+   ],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxci4msfqaj/mxci4msf0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796601473908,
+   "updated": 1796601473908,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxci2hakxxo",
    "title": "Devil May Cry 5 + Vergil",
