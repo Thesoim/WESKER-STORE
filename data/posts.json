@@ -1,5 +1,5 @@
 {
- "updated": 1796599404882,
+ "updated": 1796599414352,
  "posts": [
   {
    "id": "pmxcgwasgqvz",
@@ -47,7 +47,7 @@
    "genres": [
     "أكشن"
    ],
-   "arabic": true,
+   "arabic": false,
    "story": ".",
    "note": "",
    "color": "#c4121a",
@@ -72,7 +72,7 @@
     }
    ],
    "created": 1796599304647,
-   "updated": 1796599304647,
+   "updated": 1796599413746,
    "by": "Thesoim"
   },
   {
