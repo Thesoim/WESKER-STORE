@@ -1,6 +1,43 @@
 {
- "updated": 1796599414352,
+ "updated": 1796599535368,
  "posts": [
+  {
+   "id": "pmxcgz2s2jrz",
+   "title": "LEGO Batman",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "أكشن"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "12 يوم",
+   "images": [
+    "images/posts/pmxcgz2s2jrz/mxcgz2s20.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 9000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796599534662,
+   "updated": 1796599534662,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcgwasgqvz",
    "title": "REANIMAL - Deluxe Edition",
