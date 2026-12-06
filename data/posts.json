@@ -1,39 +1,4 @@
 {
- "updated": 1796582143961,
- "posts": [
-  {
-   "id": "s5er",
-   "title": "Elden Ring",
-   "platform": [
-    "PS5"
-   ],
-   "genres": [
-    "سولز",
-    "أكشن",
-    "مغامرات"
-   ],
-   "arabic": true,
-   "story": "عالم مفتوح قاسٍ وتحديات تختبر صبرك.",
-   "note": "",
-   "color": "#8B0000",
-   "rentTime": "40-50 ساعة",
-   "images": [],
-   "accounts": [
-    {
-     "kind": "primary",
-     "rent": 12000,
-     "sale": null,
-     "status": "available"
-    },
-    {
-     "kind": "secondary",
-     "rent": 9000,
-     "sale": null,
-     "status": "available"
-    }
-   ],
-   "created": 1796317971807,
-   "sample": true
-  }
- ]
+ "updated": 1796582151637,
+ "posts": []
 }
