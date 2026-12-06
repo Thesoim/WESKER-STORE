@@ -1,5 +1,5 @@
 {
- "updated": 1796594417878,
+ "updated": 1796594429032,
  "posts": [
   {
    "id": "pmxcdw8jxm5b",
@@ -259,7 +259,9 @@
    "platform": [
     "PS5"
    ],
-   "genres": [],
+   "genres": [
+    "شوتر"
+   ],
    "arabic": false,
    "story": ".",
    "note": "",
@@ -285,7 +287,7 @@
     }
    ],
    "created": 1796590911549,
-   "updated": 1796590911549,
+   "updated": 1796594428390,
    "by": "Thesoim"
   },
   {
