@@ -1,6 +1,44 @@
 {
- "updated": 1796599036066,
+ "updated": 1796599120345,
  "posts": [
+  {
+   "id": "pmxcgq6c4z5x",
+   "title": "Devil May Cry 1 & 2 & 3 & 4",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "أكشن"
+   ],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "30 يوم",
+   "images": [
+    "images/posts/pmxcgq6c4z5x/mxcgq6c50.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796599119539,
+   "updated": 1796599119539,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcgo6m7low",
    "title": "SILENT HILL f Deluxe Edition",
