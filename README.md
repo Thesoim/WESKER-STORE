@@ -1,6 +1,7 @@
 # WESKER STORE
-1. تعديل الألعاب: js/data.js (كل حساب mode واحد: rent أو buy) ثم `node tools/build.js` لتوليد games/*.html
-2. رقم واتساب: js/config.js
-3. تسجيل Google: أنشئ OAuth Client ID (Web) في Google Cloud Console، أضف رابط موقعك في Authorized JavaScript origins، وضعه في GOOGLE_CLIENT_ID
-4. حسابات وتعليقات مشتركة لكل الزوار: شغّل backend/server.js (انظر أعلاه) وضع رابطه في API_URL
-بدون الخطوتين 3 و4 يعمل الموقع بوضع محلي تجريبي على الجهاز.
+- المحتوى كله من data/posts.json ويُدار بتطبيق الأدمن (لا تعدّله يدوياً عادةً).
+- تعديل يدوي: بعد تغيير posts.json شغّل `node tools/build.js` لتوليد games/*.html.
+- المنشورات التي فيها "sample": true تجريبية، احذفها من تطبيق الأدمن.
+- رقم واتساب: js/config.js
+- الحسابات (كود البريد) والتعليقات والتقييمات والمشاهدات المشتركة: شغّل backend (انظر backend/server.js) وضع رابطه في API_URL.
+  بدونه يعمل الموقع بوضع محلي تجريبي على الجهاز (الكود يظهر على الشاشة).

@@ -1,0 +1,128 @@
+{
+ "updated": 1796577171807,
+ "posts": [
+  {
+   "id": "s5astro",
+   "title": "Astro Bot",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "مغامرات",
+    "منصات"
+   ],
+   "arabic": true,
+   "story": "روبوت صغير ينقذ طاقمه المبعثر عبر عوالم مليئة بالمفاجآت.",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "10-12 ساعة",
+   "images": [],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 10000,
+     "sale": 45000,
+     "status": "available"
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "reserved",
+     "until": 1796595171807
+    }
+   ],
+   "created": 1796577171807,
+   "sample": true
+  },
+  {
+   "id": "s5gow",
+   "title": "God of War Ragnarök",
+   "platform": [
+    "PS4",
+    "PS5"
+   ],
+   "genres": [
+    "أكشن",
+    "قصة"
+   ],
+   "arabic": true,
+   "story": "كريتوس وأتريوس يواجهان نهاية العالم.",
+   "note": "الحساب يدعم اللعب أونلاين.",
+   "color": "#8B0000",
+   "rentTime": "25-30 ساعة",
+   "images": [],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 15000,
+     "sale": 60000,
+     "status": "available"
+    }
+   ],
+   "created": 1796490771807,
+   "sample": true
+  },
+  {
+   "id": "s4tlou",
+   "title": "The Last of Us Part I",
+   "platform": [
+    "PS4"
+   ],
+   "genres": [
+    "رعب",
+    "قصة"
+   ],
+   "arabic": true,
+   "story": "رحلة جويل وإيلي في عالم مدمر.",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "14-16 ساعة",
+   "images": [],
+   "accounts": [
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": 35000,
+     "status": "available"
+    }
+   ],
+   "created": 1796404371807,
+   "sample": true
+  },
+  {
+   "id": "s5er",
+   "title": "Elden Ring",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "سولز",
+    "أكشن",
+    "مغامرات"
+   ],
+   "arabic": true,
+   "story": "عالم مفتوح قاسٍ وتحديات تختبر صبرك.",
+   "note": "",
+   "color": "#8B0000",
+   "rentTime": "40-50 ساعة",
+   "images": [],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 12000,
+     "sale": null,
+     "status": "available"
+    },
+    {
+     "kind": "secondary",
+     "rent": 9000,
+     "sale": null,
+     "status": "available"
+    }
+   ],
+   "created": 1796317971807,
+   "sample": true
+  }
+ ]
+}

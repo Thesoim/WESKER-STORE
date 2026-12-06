@@ -24,3 +24,6 @@ pad:P('<path d="M7.5 7h9a4.5 4.5 0 014.4 3.6l.9 4.9a2.6 2.6 0 01-4.6 2L14.9 15H9
 check:P('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
 copy:P('<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7.5a2 2 0 002 2h2.5"/>'),
 tag:P('<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.2"/>','<path d="M3.5 12.5V4.5h8l9 9-8 8z"/>')};
+IC.lock=P('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>','<rect x="5" y="10.5" width="14" height="10" rx="2"/>');
+IC.mail=P('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>','<rect x="3.5" y="5.5" width="17" height="13" rx="2"/>');
+IC.chev=P('<path d="m9 6 6 6-6 6"/>');
