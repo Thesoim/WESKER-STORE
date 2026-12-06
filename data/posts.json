@@ -1,6 +1,41 @@
 {
- "updated": 1796590912047,
+ "updated": 1796591137041,
  "posts": [
+  {
+   "id": "pmxcbz1qk60q",
+   "title": "Castlevania: Belmont's Curse",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "10 يوم",
+   "images": [
+    "images/posts/pmxcbz1qk60q/mxcbz1ql0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796591136339,
+   "updated": 1796591136339,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcbu901dk9",
    "title": "Battlefield 6",
