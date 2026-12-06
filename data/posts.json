@@ -1,5 +1,5 @@
 {
- "updated": 1796595960416,
+ "updated": 1796596040218,
  "posts": [
   {
    "id": "pmxceugadoya",
@@ -7,7 +7,9 @@
    "platform": [
     "PS5"
    ],
-   "genres": [],
+   "genres": [
+    "أكشن"
+   ],
    "arabic": true,
    "story": ".",
    "note": "",
@@ -33,7 +35,7 @@
     }
    ],
    "created": 1796595959850,
-   "updated": 1796595959850,
+   "updated": 1796596038553,
    "by": "Thesoim"
   },
   {
