@@ -1,6 +1,43 @@
 {
- "updated": 1796595215370,
+ "updated": 1796595330582,
  "posts": [
+  {
+   "id": "pmxcegy3v6k1",
+   "title": "Resident Evil Requiem",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "رعب"
+   ],
+   "arabic": true,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "12 يوم",
+   "images": [
+    "images/posts/pmxcegy3v6k1/mxcegy3v0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 10000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796595329983,
+   "updated": 1796595329983,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxceehieoc5",
    "title": "SILENT HILL: Townfall",
