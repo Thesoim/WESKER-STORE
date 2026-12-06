@@ -1,6 +1,42 @@
 {
- "updated": 1796594104736,
+ "updated": 1796594363837,
  "posts": [
+  {
+   "id": "pmxcdw8jxm5b",
+   "title": "far cry 6 Game of the Year Edition",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25 يوم",
+   "images": [
+    "images/posts/pmxcdw8jxm5b/mxcdw8jx0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796594363163,
+   "updated": 1796594363163,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxcdqo9991p",
    "title": "end of abyss",
