@@ -1,5 +1,5 @@
 {
- "updated": 1796595422717,
+ "updated": 1796595444249,
  "posts": [
   {
    "id": "pmxceixopnbg",
@@ -10,7 +10,7 @@
    "genres": [
     "مغامرات"
    ],
-   "arabic": true,
+   "arabic": false,
    "story": ".",
    "note": "",
    "color": "#c4121a",
@@ -35,7 +35,7 @@
     }
    ],
    "created": 1796595422022,
-   "updated": 1796595422022,
+   "updated": 1796595443137,
    "by": "Thesoim"
   },
   {
