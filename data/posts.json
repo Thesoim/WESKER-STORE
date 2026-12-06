@@ -1,6 +1,42 @@
 {
- "updated": 1796592475019,
+ "updated": 1796593208854,
  "posts": [
+  {
+   "id": "pmxcd7h1v04o",
+   "title": "Demon slayer 2 Deluxe Edition",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxcd7h1v04o/mxcd7h1v0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "reserved",
+     "until": null
+    }
+   ],
+   "created": 1796593208127,
+   "updated": 1796593208127,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxccrr3cwdv",
    "title": "Call of Duty: Modern Warfare 4",
