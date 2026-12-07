@@ -1,5 +1,5 @@
 {
- "updated": 1796677817931,
+ "updated": 1796677856805,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -2025,12 +2025,12 @@
      "sale": null,
      "status": "reserved",
      "until": null,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": false
     }
    ],
    "created": 1796591307539,
-   "updated": 1796677816842,
+   "updated": 1796677855532,
    "by": "Thesoim",
    "completionTime": "",
    "endings": ""
