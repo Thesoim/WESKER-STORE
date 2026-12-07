@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const BASE=window.BASE||'';
 const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const S={lang:ls.get('lang','ar'),fav:ls.get('fav',[]),cart:ls.get('cart',[]),orders:ls.get('orders',[]),route:'home'};
+const S={lang:ls.get('lang','ar'),fav:ls.get('fav',[]),cart:ls.get('cart',[]),orders:ls.get('orders',[]),route:'home',hiddenPins:(Array.isArray(ls.get('hiddenPins',[]))?ls.get('hiddenPins',[]):[])};
 const t=k=>(I18N[S.lang]||I18N.ar)[k]||k;
 const price=n=>Number(n).toLocaleString('en')+' '+t('iqd');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,15 +20,15 @@ const rating=p=>(ST.ratings||{})[p.id]||null;
 const imgSrc=u=>/^(data|https?:)/.test(u)?u:BASE+u;
 const main=p=>p.images&&p.images[0]?imgSrc(p.images[0]):'';
 const offers=a=>[a.rent&&['rent',a.rent],a.sale&&['sale',a.sale]].filter(Boolean);
-const st=a=>a.status==='reserved'&&(!a.until||a.until>Date.now())?'reserved':'available';
+const st=a=>a.status==='reserved'&&(!a.until||a.autoRelease===false||a.until>Date.now())?'reserved':'available';
 const minP=p=>{const v=p.accounts.flatMap(a=>offers(a).map(o=>o[1]));return v.length?Math.min(...v):0};
 const plats=p=>(p.platform||[]).join('/');
 const genres=()=>[...new Set(POSTS.flatMap(p=>p.genres||[]))];
 const find=id=>POSTS.find(p=>p.id===id);
 /* ---- cart ---- */
 function addToCart(p,i,ty){const a=p.accounts[i];S.cart.push({title:p.title,kind:a.kind,type:ty,price:a[ty]});save();chrome();toast(p.title+' ✓')}
-function orderMsg(p,a,ty){return `WESKER STORE\n${p.title} (${plats(p)})\n${t(a.kind)} - ${t(ty==='rent'?'rentBtn':'buyBtn')}: ${price(a[ty])}${ty==='rent'&&p.rentTime?'\n'+t('rentTime')+': '+p.rentTime:''}\n${location.href.split('#')[0]}`}
-function checkout(){const items=S.cart.map(c=>`${c.title} (${t(c.kind)}, ${t(c.type==='rent'?'rentBtn':'buyBtn')}) - ${price(c.price)}`);const total=S.cart.reduce((s,c)=>s+c.price,0);
+function orderMsg(p,a,ty){return `WESKER STORE\n${p.title} (${plats(p)})\n${t(a.kind==='primary_ps4'?'primaryPs4':a.kind)} - ${t(ty==='rent'?'rentBtn':'buyBtn')}: ${price(a[ty])}${ty==='rent'&&p.rentTime?'\n'+t('rentTime')+': '+p.rentTime:''}\n${location.href.split('#')[0]}`}
+function checkout(){const items=S.cart.map(c=>`${c.title} (${t(c.kind==='primary_ps4'?'primaryPs4':c.kind)}, ${t(c.type==='rent'?'rentBtn':'buyBtn')}) - ${price(c.price)}`);const total=S.cart.reduce((s,c)=>s+c.price,0);
   S.orders.unshift({date:new Date().toLocaleString(),items:items.join(' | '),total});S.cart=[];save();const a=document.createElement('a');a.href=wa('WESKER STORE\n'+items.join('\n')+'\n'+t('total')+': '+price(total));a.target='_blank';a.rel='noopener';a.click()}
 /* ---- chrome ---- */
 function chrome(){
@@ -38,16 +38,19 @@ function chrome(){
   <a class="logo" href="${BASE}index.html"><b>WESKER</b> <i>STORE</i><small>PLAYSTATION RENTAL</small></a>
   <div class="hg e"><button class="btn ic" data-act="menu" aria-label="${t('menu')}">${IC.menu}</button></div>`;
   const items=[['home','home'],['fav','heart'],['set','gear'],['sup','sup']];
-  $('#drawer').innerHTML=`<nav>${items.map(([k,i])=>`<button data-go="${k}" class="${S.route===k?'on':''}">${IC[i]}${t(k)}</button>`).join('')}<button data-act="help">${IC.help}${t('help')}</button><span class="sp"></span>${u?`<button data-act="account">${IC.user}${esc(u.name)}</button>`:`<button data-act="login">${IC.user}${t('login')}</button>`}</nav>`}
+  $('#drawer').innerHTML=`<nav>${items.map(([k,i])=>`<button data-go="${k}" class="${S.route===k?'on':''}">${IC[i]}${t(k)}</button>`).join('')}<button data-act="help">${IC.help}${t('help')}</button><span class="sp"></span>${u?`<button data-act="account">${IC.user}${esc(u.name)}</button>`:`<button data-act="login">${IC.user}${t('login')}</button>`}</nav>`;
+  let nav=$('#bottomNav');if(!nav){nav=document.createElement('nav');nav.id='bottomNav';nav.className='bottom-nav';document.body.appendChild(nav)}const filters=typeof F!=='undefined'?F:{};const active=S.route==='sup'?'support':S.route==='home'&&filters.mode==='sale'?'offers':S.route==='home'&&(filters.g||filters.plat)?'categories':'home';nav.innerHTML=`<button data-bnav="offers" class="${active==='offers'?'on':''}">${IC.gift}<span>${t('offersNav')}</span></button><button data-go="sup" class="${active==='support'?'on':''}">${IC.sup}<span>${t('sup')}</span></button><button data-go="home" class="${active==='home'?'on':''}">${IC.home}<span>${t('home')}</span></button><button data-bnav="categories" class="${active==='categories'?'on':''}">${IC.tag}<span>${t('categoriesNav')}</span></button>`}
 function go(k){$('#drawer').hidden=true;close(true);if(window.PAGE==='index'){S.route=k;location.hash=k==='home'?'':k;window.onRoute&&window.onRoute();scrollTo(0,0)}else location.href=BASE+'index.html#'+k}
 function open(html){const s=$('#sheet');s.innerHTML=`<div class="panel"><button class="x" data-close aria-label="close">${IC.x}</button>${html}</div>`;s.hidden=false;document.body.style.overflow='hidden'}
 function close(silent){$('#sheet').hidden=true;document.body.style.overflow='';if(!silent&&window.onRoute&&window.PAGE==='index')window.onRoute()}
 document.addEventListener('click',e=>{
-  const d=e.target.closest('[data-fav],[data-go],[data-act],[data-add],[data-rm],[data-lang],[data-close],#drawer,#sheet');if(!d)return;const D=d.dataset;
+  const d=e.target.closest('[data-fav],[data-go],[data-act],[data-add],[data-rm],[data-lang],[data-close],[data-bnav],#drawer,#sheet');if(!d)return;const D=d.dataset;
   if(d.id==='drawer'){if(e.target===d)d.hidden=true;return}
   if(d.id==='sheet'){if(e.target===d)close();return}
   if('fav'in D){e.preventDefault();e.stopPropagation();S.fav=S.fav.includes(D.fav)?S.fav.filter(x=>x!==D.fav):[...S.fav,D.fav];save();d.classList.toggle('on');if(S.route==='fav'&&window.onRoute)window.onRoute();return}
-  if('go'in D)return go(D.go);
+  if('go'in D){if(D.go==='home'&&window.PAGE==='index'){F.mode='';F.q='';F.plat='';F.g='';F.sort='';}return go(D.go)}
+  if(D.bnav==='offers'){if(window.PAGE==='index'){Object.assign(F,{q:'',plat:'',g:'',sort:'',mode:'sale'});S.route='home';location.hash='offers';view();scrollTo(0,0)}else location.href=BASE+'index.html#offers';return}
+  if(D.bnav==='categories'){if(window.PAGE==='index'){filterSheet()}else location.href=BASE+'index.html#categories';return}
   if('close'in D)return close();
   if('lang'in D){S.lang=D.lang;save();chrome();window.onRoute&&window.onRoute();return}
   if('rm'in D){S.cart.splice(+D.rm,1);save();chrome();window.onRoute&&window.onRoute();return}
