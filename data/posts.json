@@ -1,5 +1,5 @@
 {
- "updated": 1796677415035,
+ "updated": 1796677450640,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -1591,7 +1591,8 @@
      "rent": 10000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "pinned": true
     },
     {
      "kind": "secondary",
