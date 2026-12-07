@@ -1,5 +1,5 @@
 {
- "updated": 1796681802076,
+ "updated": 1796681856796,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -1537,7 +1537,8 @@
    "id": "pmxcf1zpb8yz",
    "title": "Little Nightmares III",
    "platform": [
-    "PS5"
+    "PS5",
+    "PS4"
    ],
    "genres": [
     "Co-op"
@@ -1556,19 +1557,34 @@
      "rent": 7000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     },
     {
      "kind": "secondary",
      "rent": 5000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796596311704,
-   "updated": 1796598507061,
-   "by": "Thesoim"
+   "updated": 1796681855521,
+   "by": "Thesoim",
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxcezm9n2zj",
