@@ -1,5 +1,5 @@
 {
- "updated": 1796681740149,
+ "updated": 1796681798948,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -107,7 +107,7 @@
      "status": "available",
      "until": null,
      "autoRelease": true,
-     "pinned": false
+     "pinned": true
     },
     {
      "kind": "primary_ps4",
