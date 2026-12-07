@@ -1,5 +1,5 @@
 {
- "updated": 1796677398879,
+ "updated": 1796677415035,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -273,7 +273,7 @@
   },
   {
    "id": "pmxci4msfqaj",
-   "title": "It takes two",
+   "title": "Its takes two",
    "platform": [
     "PS5",
     "PS4"
@@ -296,6 +296,7 @@
      "sale": null,
      "status": "available",
      "until": null,
+     "autoRelease": true,
      "pinned": true
     },
     {
@@ -303,12 +304,16 @@
      "rent": 5000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796601473908,
-   "updated": 1796601473908,
-   "by": "Thesoim"
+   "updated": 1796677413739,
+   "by": "Thesoim",
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxci2hakxxo",
