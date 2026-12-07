@@ -1,5 +1,5 @@
 {
- "updated": 1796681337272,
+ "updated": 1796681357084,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -1852,19 +1852,34 @@
      "rent": 6000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     },
     {
      "kind": "secondary",
      "rent": 5000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796594363163,
-   "updated": 1796594473040,
-   "by": "Thesoim"
+   "updated": 1796681356442,
+   "by": "Thesoim",
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxcdqo9991p",
