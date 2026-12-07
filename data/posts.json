@@ -1,6 +1,44 @@
 {
- "updated": 1796601474599,
+ "updated": 1796602036466,
  "posts": [
+  {
+   "id": "pmxcigomchga",
+   "title": "A Way Out",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "Co-op"
+   ],
+   "arabic": false,
+   "story": ".",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxcigomchga/mxcigomc0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null
+    }
+   ],
+   "created": 1796602035458,
+   "updated": 1796602035458,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxci4msfqaj",
    "title": "It takes two",
