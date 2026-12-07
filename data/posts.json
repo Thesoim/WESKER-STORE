@@ -1,5 +1,5 @@
 {
- "updated": 1796677856805,
+ "updated": 1796680946159,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -11,10 +11,10 @@
     "مغامرات"
    ],
    "arabic": false,
-   "story": "",
+   "story": ".",
    "completionTime": "50 - 80 ساعه",
    "endings": "",
-   "note": "",
+   "note": "#2\nثانوي ❌️\n#3\nاساسي ❌️\nثانوي ❌️\n#4\nاساسي❌️\nثانوي❌️\n#5\nاساسي❌️\nثانوي❌️\n#6\nاساسي ❌️\nثانوي ❌️\n#7\nثانوي❌️\n#9\nثانوي❌️\n#11\nثانوي ❌️\n#14\nثانوي✅️",
    "color": "#c4121a",
    "rentTime": "30 يوم",
    "images": [
@@ -25,9 +25,9 @@
      "kind": "primary",
      "rent": 18000,
      "sale": null,
-     "status": "available",
+     "status": "reserved",
      "until": null,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": true
     },
     {
@@ -41,7 +41,7 @@
     }
    ],
    "created": 1796671965668,
-   "updated": 1796671965668,
+   "updated": 1796680944135,
    "by": "Thesoim"
   },
   {
