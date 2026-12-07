@@ -1,5 +1,5 @@
 {
- "updated": 1796650859305,
+ "updated": 1796671833925,
  "posts": [
   {
    "id": "pmxckq5ix58p",
@@ -1876,19 +1876,25 @@
      "rent": 10000,
      "sale": null,
      "status": "reserved",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": true
     },
     {
      "kind": "secondary",
      "rent": 8000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796592474407,
-   "updated": 1796594445258,
-   "by": "Thesoim"
+   "updated": 1796671832433,
+   "by": "Thesoim",
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxccgp1x7s2",
