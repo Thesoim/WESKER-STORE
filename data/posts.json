@@ -1,5 +1,5 @@
 {
- "updated": 1796677505261,
+ "updated": 1796677560362,
  "posts": [
   {
    "id": "pmxdo3iydzz8",
@@ -1998,7 +1998,9 @@
    "platform": [
     "PS5"
    ],
-   "genres": [],
+   "genres": [
+    "أكشن"
+   ],
    "arabic": false,
    "story": ".",
    "note": "",
@@ -2013,19 +2015,25 @@
      "rent": 10000,
      "sale": null,
      "status": "reserved",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     },
     {
      "kind": "secondary",
      "rent": 8000,
      "sale": null,
      "status": "reserved",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796591307539,
-   "updated": 1796591307539,
-   "by": "Thesoim"
+   "updated": 1796677559008,
+   "by": "Thesoim",
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxcbz1qk60q",
