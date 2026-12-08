@@ -1,5 +1,5 @@
 {
- "updated": 1796750041004,
+ "updated": 1796760741722,
  "posts": [
   {
    "id": "pmxduowwinc5",
@@ -2744,7 +2744,7 @@
      "kind": "primary_ps4",
      "rent": 5000,
      "sale": null,
-     "status": "available",
+     "status": "reserved",
      "until": null,
      "autoRelease": true,
      "pinned": false
@@ -2760,7 +2760,7 @@
     }
    ],
    "created": 1796585729455,
-   "updated": 1796681025070,
+   "updated": 1796760741154,
    "by": "Thesoim",
    "completionTime": "",
    "endings": ""
