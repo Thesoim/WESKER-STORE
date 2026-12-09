@@ -1,6 +1,59 @@
 {
- "updated": 1796854139218,
+ "updated": 1796854443693,
  "posts": [
+  {
+   "id": "pmxgoqm8ynh7",
+   "title": "Call of Duty®: Black Ops III Deluxe Edition Call of Duty®: Black Ops 4 - Digital Deluxe Call of Duty®: Black Ops Cold War Call of Duty®: Modern Warfare® Call of Duty®: Infinite Warfare Battlefield™ 1 Battlefield™ V CRSED Tom Clancy's Rainbow Six Siege STAR WARS™ Battlefront™ II War Thunder Titanfall™ 2 Standard Edition",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25 يوم",
+   "images": [
+    "images/posts/pmxgoqm8ynh7/mxgoqm8y0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 8000,
+     "sale": null,
+     "status": "reserved",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1796854442979,
+   "updated": 1796854442979,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxduowwinc5",
    "title": "ASTRO BOT /Call of Duty®: Black Ops Cold War / EA SPORTS FC™ 25 EA SPORTS / FC™ 24 LEGO® Star Wars™: The Skywalker Saga STAR WARS Jedi: Fallen Order™ / Tom Clancy's Ghost Recon® Wildlands",
