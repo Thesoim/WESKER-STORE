@@ -1,6 +1,59 @@
 {
- "updated": 1796855275845,
+ "updated": 1796855905409,
  "posts": [
+  {
+   "id": "pmxgplz1k6pf",
+   "title": "HITMAN World of Assassination  Returna Deluxe Edition ps5 Kena: Bridge of Spirits Deluxe Edition",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "20 يوم",
+   "images": [
+    "images/posts/pmxgplz1k6pf/mxgplz1k0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1796855904588,
+   "updated": 1796855904588,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxgp70ty2zz",
    "title": "Marvel's Spider-Man 2 Uncharted Collection STAR WARS™ Battlefront ™",
