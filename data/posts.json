@@ -1,5 +1,5 @@
 {
- "updated": 1796837893106,
+ "updated": 1796854139218,
  "posts": [
   {
    "id": "pmxduowwinc5",
@@ -2395,7 +2395,9 @@
    "platform": [
     "PS5"
    ],
-   "genres": [],
+   "genres": [
+    "مغامرات"
+   ],
    "arabic": false,
    "story": ".",
    "note": "",
@@ -2410,19 +2412,25 @@
      "rent": 6000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     },
     {
      "kind": "secondary",
      "rent": 5000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796591136339,
-   "updated": 1796591136339,
-   "by": "Thesoim"
+   "updated": 1796854137180,
+   "by": "Thesoim",
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxcbu901dk9",
