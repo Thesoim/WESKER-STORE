@@ -1,6 +1,59 @@
 {
- "updated": 1796854443693,
+ "updated": 1796854726816,
  "posts": [
+  {
+   "id": "pmxgowpb1mgi",
+   "title": "Red Dead Redemption 2  UNCHARTED 4: A Thief's End™ PlayStation®Hits Horizon Zero Dawn™ METAL SLUG 3 Patapon™ 2 Remastered Plants vs. Zombies: Battle for Neighborville™ Valiant Hearts: The Great War Ratchet & Clank™ Assassin's Creed Odyssey Assassin's Creed IV: Black Flag",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "30 يوم",
+   "images": [
+    "images/posts/pmxgowpb1mgi/mxgowpb20.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1796854726130,
+   "updated": 1796854726130,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxgoqm8ynh7",
    "title": "Call of Duty®: Black Ops III Deluxe Edition Call of Duty®: Black Ops 4 - Digital Deluxe Call of Duty®: Black Ops Cold War Call of Duty®: Modern Warfare® Call of Duty®: Infinite Warfare Battlefield™ 1 Battlefield™ V CRSED Tom Clancy's Rainbow Six Siege STAR WARS™ Battlefront™ II War Thunder Titanfall™ 2 Standard Edition",
