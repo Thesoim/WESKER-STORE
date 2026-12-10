@@ -1,26 +1,28 @@
 # WESKER STORE API
 
-## المتطلبات الحالية
-Node.js، ثم `npm install` وتشغيل `npm start`.
+Node.js 18+ ثم `npm install` و`npm start`.
 
-المتغيرات الأساسية السابقة ما زالت مطلوبة:
-- `SECRET`: مفتاح توقيع الجلسات.
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`: إرسال رموز تسجيل الدخول.
-- `ORIGIN=https://weskerstore.com`: النطاق المسموح له بطلبات المتصفح.
+## المتغيرات الأساسية
+- `SECRET` مفتاح توقيع الجلسات (نص عشوائي طويل)
+- `SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM` لإرسال كود الدخول
+- `ORIGIN=https://weskerstore.com` و`SITE_URL=https://weskerstore.com`
+- `ADMIN_NOTIFY_KEY` مفتاح الإدارة (يضعه المدير في تطبيق الأدمن)
 
-## إشعارات Web Push
-أنشئ مفاتيح VAPID مرة واحدة بالأمر:
+## إشعارات الحسابات الجديدة (Web Push)
+`npx web-push generate-vapid-keys` ثم `VAPID_PUBLIC_KEY` و`VAPID_PRIVATE_KEY` و`VAPID_SUBJECT=mailto:admin@weskerstore.com`.
+الخادم يراقب `data/posts.json` كل دقيقة ويرسل إشعاراً لكل المشتركين عند أي حساب جديد (بدون تكرار).
 
-```bash
-npx web-push generate-vapid-keys
-```
+## الحجوزات وأكواد التفعيل
+- المستخدم يطلب الحجز (`POST /orders`) أو الأدمن ينشئ حجزاً يدوياً (`POST /admin/orders`).
+- الأدمن يؤكد ويحدد الأيام فيُولَّد كود 8 رموز فريد (`/admin/orders/:id/confirm`).
+- المستخدم يدخل الكود (`POST /orders/redeem`) فيبدأ العد. الكود لمرة واحدة، وللمحاولات الخاطئة حدّ (5 ثم قفل 15 دقيقة).
+- عند الانتهاء (فحص كل 15 ثانية): إشعار للمستخدم (Web Push مرتبط بحسابه) وإشعار للأدمن، ويعود الحساب متاحاً تلقائياً.
+- الموقع يقرأ حالة الحجز الحالية من `GET /holds` ويعرضها فوق بيانات الحسابات.
+- متغيرات اختيارية: `PENDING_TTL_HOURS` (12) مهلة تأكيد الطلب، `CODE_TTL_HOURS` (48) صلاحية الكود غير المستخدم.
 
-أضف المتغيرات التالية إلى بيئة الاستضافة:
-- `VAPID_PUBLIC_KEY`: المفتاح العام الناتج.
-- `VAPID_PRIVATE_KEY`: المفتاح الخاص الناتج، لا تضعه في ملفات الموقع.
-- `VAPID_SUBJECT=mailto:admin@weskerstore.com`
-- `ADMIN_NOTIFY_KEY`: سر طويل عشوائي لاستخدام تطبيق الأدمن فقط.
+## إشعارات الأدمن
+- APK: `FIREBASE_SERVICE_ACCOUNT` (JSON حساب الخدمة) + `npm install` (firebase-admin اختياري).
+- متصفح: يعمل بنفس مفاتيح VAPID. `ADMIN_URL` اختياري لرابط يفتح الحجز.
 
-يخزن الخادم اشتراكات الإشعارات في `data.json` ويرسل التنبيهات الجديدة عبر `/push/notify`. يجب حفظ `data.json` بشكل دائم على الاستضافة؛ فقد تضيع الاشتراكات إذا كانت بيئة الاستضافة تحذف الملفات عند إعادة التشغيل.
-
-بعد نشر API، ضع عنوانه في `API_URL` في `js/config.js`، ثم أدخل عنوان API وقيمة `ADMIN_NOTIFY_KEY` في إعدادات الإشعارات الاختيارية بتطبيق الأدمن. لا تشارك المفتاح الخاص أو مفتاح الإدارة.
+> التخزين في `data.json`: استخدم قرصاً دائماً (Persistent Disk) كي لا تضيع الحجوزات والاشتراكات عند إعادة التشغيل.
+> iPhone: الإشعارات بعد إضافة الموقع إلى الشاشة الرئيسية (iOS 16.4+).

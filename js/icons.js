@@ -27,3 +27,8 @@ tag:P('<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.2"/>','<pa
 IC.lock=P('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>','<rect x="5" y="10.5" width="14" height="10" rx="2"/>');
 IC.mail=P('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>','<rect x="3.5" y="5.5" width="17" height="13" rx="2"/>');
 IC.chev=P('<path d="m9 6 6 6-6 6"/>');
+IC.bell=P('<path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 20.5a2 2 0 004 0"/>','<path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/>');
+IC.pin=P('<path d="M9 3.5h6l-1 6 3 3.5H7l3-3.5zM12 13v7.5"/>','<path d="M9 3.5h6l-1 6 3 3.5H7l3-3.5z"/>');
+IC.orders=P('<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8zM9 8h6M9 12h6"/>','<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/>');
+IC.pause=P('<path d="M9 5v14M15 5v14"/>');
+IC.play=P('<path d="M8 5.5v13l10-6.5z"/>','<path d="M8 5.5v13l10-6.5z"/>');

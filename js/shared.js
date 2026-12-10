@@ -39,7 +39,9 @@ function chrome(){
   <div class="hg e"><button class="btn ic" data-act="menu" aria-label="${t('menu')}">${IC.menu}</button></div>`;
   const items=[['home','home'],['fav','heart'],['set','gear'],['sup','sup']];
   $('#drawer').innerHTML=`<nav>${items.map(([k,i])=>`<button data-go="${k}" class="${S.route===k?'on':''}">${IC[i]}${t(k)}</button>`).join('')}<button data-act="help">${IC.help}${t('help')}</button><span class="sp"></span>${u?`<button data-act="account">${IC.user}${esc(u.name)}</button>`:`<button data-act="login">${IC.user}${t('login')}</button>`}</nav>`;
-  let nav=$('#bottomNav');if(!nav){nav=document.createElement('nav');nav.id='bottomNav';nav.className='bottom-nav';document.body.appendChild(nav)}const filters=typeof F!=='undefined'?F:{};const active=S.route==='sup'?'support':S.route==='home'&&filters.mode==='sale'?'offers':S.route==='home'&&(filters.g||filters.plat)?'categories':'home';nav.innerHTML=`<button data-bnav="offers" class="${active==='offers'?'on':''}">${IC.gift}<span>${t('offersNav')}</span></button><button data-go="sup" class="${active==='support'?'on':''}">${IC.sup}<span>${t('sup')}</span></button><button data-go="home" class="${active==='home'?'on':''}">${IC.home}<span>${t('home')}</span></button><button data-bnav="categories" class="${active==='categories'?'on':''}">${IC.tag}<span>${t('categoriesNav')}</span></button>`}
+  let nav=$('#bottomNav');if(!nav){nav=document.createElement('nav');nav.id='bottomNav';nav.className='bottom-nav';document.body.appendChild(nav)}
+  const rt=S.route==='sup'?'sup':S.route==='orders'?'orders':S.route==='offers'?'offers':'home',nb=(typeof OR!=='undefined'&&OR.needs)?OR.needs():0;
+  nav.innerHTML=`<button data-go="offers" class="${rt==='offers'?'on':''}">${IC.gift}<span>${t('offersNav')}</span></button><button data-go="sup" class="${rt==='sup'?'on':''}">${IC.sup}<span>${t('sup')}</span></button><button data-go="home" class="${rt==='home'?'on':''}">${IC.home}<span>${t('home')}</span></button><button data-go="orders" class="${rt==='orders'?'on':''}">${IC.orders}${nb?`<i class="nb">${nb}</i>`:''}<span>${t('myOrders')}</span></button>`}
 function go(k){$('#drawer').hidden=true;close(true);if(window.PAGE==='index'){S.route=k;location.hash=k==='home'?'':k;window.onRoute&&window.onRoute();scrollTo(0,0)}else location.href=BASE+'index.html#'+k}
 function open(html){const s=$('#sheet');s.innerHTML=`<div class="panel"><button class="x" data-close aria-label="close">${IC.x}</button>${html}</div>`;s.hidden=false;document.body.style.overflow='hidden'}
 function close(silent){$('#sheet').hidden=true;document.body.style.overflow='';if(!silent&&window.onRoute&&window.PAGE==='index')window.onRoute()}
@@ -63,3 +65,11 @@ document.addEventListener('click',e=>{
   if(a==='checkout'){checkout();chrome();window.onRoute&&window.onRoute()}
 });
 let last=0;addEventListener('scroll',()=>{const y=scrollY;$('#top').classList.toggle('hide',y>last&&y>80);last=y},{passive:true});
+
+/* ---- حجوزات على الحسابات (طبقة من الخادم فوق posts.json) ---- */
+let HOLDS={},SKEW=0;
+async function loadHolds(){if(CONFIG.API_URL){try{const r=await fetch(CONFIG.API_URL.replace(/\/$/,'')+'/holds');if(r.ok){const j=await r.json();HOLDS=j.holds||{};SKEW=j.now-Date.now()}}catch(e){}}applyHolds()}
+function applyHolds(){POSTS.forEach(p=>(p.accounts||[]).forEach(a=>{if(!a.__o)a.__o={status:a.status,until:a.until,autoRelease:a.autoRelease,hold:a.hold};const o=a.__o;a.status=o.status;a.until=o.until;a.autoRelease=o.autoRelease;a.hold=o.hold;
+  const h=HOLDS[p.id+':'+a.kind];if(h){a.status='reserved';a.hold=h.s;if(h.s==='active'){a.until=h.until-SKEW;a.autoRelease=true}else a.until=null}}))}
+const dayTxt=n=>S.lang==='ar'?(n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً'):n+(n===1?' day':' days');
+const hourTxt=n=>S.lang==='ar'?(n===1?'ساعة واحدة':n===2?'ساعتان':n<=10?n+' ساعات':n+' ساعة'):n+(n===1?' hour':' hours');
