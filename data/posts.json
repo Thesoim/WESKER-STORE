@@ -1,5 +1,5 @@
 {
- "updated": 1796998865711,
+ "updated": 1796999095631,
  "posts": [
   {
    "id": "pmxgrnla1ew0",
@@ -1546,7 +1546,7 @@
    ],
    "arabic": false,
    "story": ".",
-   "note": "",
+   "note": "#1\nرئيسي✅️\nثانوي✅️\n#2\nرئيسي✅️\nثانوي✅️",
    "color": "#c4121a",
    "rentTime": "12 يوم",
    "images": [
@@ -1559,6 +1559,7 @@
      "sale": null,
      "status": "available",
      "until": null,
+     "autoRelease": true,
      "pinned": false
     },
     {
@@ -1566,12 +1567,16 @@
      "rent": 7000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796599304647,
-   "updated": 1796599413746,
-   "by": "Thesoim"
+   "updated": 1796999094685,
+   "by": "Thesoim",
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxcgq6c4z5x",
