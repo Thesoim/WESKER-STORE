@@ -10,7 +10,21 @@ const app=express();app.set('trust proxy',1);app.use(express.json({limit:'4kb'})
 if(VAPID_PUBLIC_KEY&&VAPID_PRIVATE_KEY)webpush.setVapidDetails(VAPID_SUBJECT,VAPID_PUBLIC_KEY,VAPID_PRIVATE_KEY);
 let DB={n:0,users:{},comments:{},views:{},ratings:{},pushSubscriptions:[]};try{DB={...DB,...JSON.parse(fs.readFileSync('data.json'))}}catch{}
 DB.pushSubscriptions=Array.isArray(DB.pushSubscriptions)?DB.pushSubscriptions:[];
-const save=()=>fs.writeFile('data.json',JSON.stringify(DB),()=>{});
+// ---- Firebase Realtime Database: يُستخدم فقط لنظام الحجز والعدّ التنازلي (rentals/*): اسم اللعبة وصورتها والكود والمدة والحالة.
+// يعمل عند ضبط FIREBASE_SERVICE_ACCOUNT. بدونه تُحفظ الحجوزات في data.json (وضع تطوير).
+let fdb=null,fbReady=true,fbCounter=0,fbTimer=null;const fbSent=new Map();
+const save=()=>{const c={...DB};if(fdb){delete c.orders;delete c.on}fs.writeFile('data.json',JSON.stringify(c),()=>{});if(fdb)queueSync()};
+function queueSync(){if(fbTimer||!fbReady)return;fbTimer=setTimeout(async()=>{fbTimer=null;
+  try{const upd={},sent=new Map();for(const[id,o]of Object.entries(DB.orders||{})){const j=JSON.stringify(o);if(fbSent.get(id)!==j){upd['rentals/orders/'+id]={...JSON.parse(j),gameName:o.title,imageUrl:o.image?`${SITE_URL}/${o.image}`:null};sent.set(id,j)}}
+    if(DB.on!==fbCounter)upd['rentals/counter']=DB.on;
+    if(Object.keys(upd).length){await fdb.ref().update(upd);sent.forEach((j,id)=>fbSent.set(id,j));fbCounter=DB.on}}
+  catch(e){console.error('RTDB sync failed:',e.message);setTimeout(queueSync,5000)}},250)}
+async function loadRentals(){if(!fdb)return;fbReady=false;
+  try{const v=(await fdb.ref('rentals').once('value')).val()||{};const local=DB.orders||{};DB.orders=v.orders||local;
+    DB.on=Math.max(+v.counter||0,+DB.on||0,...Object.keys(DB.orders).map(k=>+String(k).slice(1)||0));
+    for(const[id,o]of Object.entries(v.orders||{}))fbSent.set(id,JSON.stringify(o));fbCounter=+v.counter||0;
+    fbReady=true;queueSync();console.log('RTDB rentals loaded:',Object.keys(DB.orders).length)}
+  catch(e){console.error('RTDB load failed:',e.message);process.exit(1)}}
 const sign=b=>crypto.createHmac('sha256',SECRET).update(b).digest('base64url');
 const token=id=>{const b=Buffer.from(JSON.stringify({id,exp:Date.now()+90*864e5})).toString('base64url');return b+'.'+sign(b)};
 const byId=id=>Object.values(DB.users).find(u=>u.id===id);
@@ -106,8 +120,8 @@ const admin=(req,res,next)=>adminOk(req)?next():res.status(401).json({error:'adm
 const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''),fmtCode=c=>c?c.slice(0,4)+'-'+c.slice(4):null;
 const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',used=new Set(Object.values(DB.orders).map(o=>o.code).filter(Boolean));let c;do{c=Array.from(crypto.randomBytes(8),b=>A[b%A.length]).join('')}while(used.has(c));return c};
 const pubO=o=>({id:o.id,postId:o.postId,kind:o.kind,title:o.title,plat:o.plat,price:o.price,image:o.image,rentTime:o.rentTime,status:o.status,created:o.created,durationMs:o.durationMs||null,startedAt:o.startedAt||null,endsAt:o.endsAt||null,endedAt:o.endedAt||null,locked:!!(o.lockUntil&&o.lockUntil>Date.now())});
-const admO=o=>({...pubO(o),uid:o.uid,uname:o.uname,code:fmtCode(o.code),codeUsed:!!o.codeUsed,codeExp:o.codeExp||null,confirmedAt:o.confirmedAt||null});
-let fcm=null;try{if(process.env.FIREBASE_SERVICE_ACCOUNT){const fa=require('firebase-admin');fa.initializeApp({credential:fa.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT))});fcm=fa.messaging()}}catch(e){console.error('FCM init failed:',e.message)}
+const admO=o=>({...pubO(o),uid:o.uid,uname:o.uname,code:fmtCode(o.code),link:o.code?`${SITE_URL}/index.html#code=${fmtCode(o.code)}`:null,codeUsed:!!o.codeUsed,codeExp:o.codeExp||null,confirmedAt:o.confirmedAt||null});
+let fcm=null;try{if(process.env.FIREBASE_SERVICE_ACCOUNT){const fa=require('firebase-admin');fa.initializeApp({credential:fa.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)),databaseURL:process.env.FIREBASE_DATABASE_URL||'https://wesker-store-default-rtdb.firebaseio.com'});fcm=fa.messaging();fdb=fa.database()}}catch(e){console.error('Firebase init failed:',e.message)}
 async function sendFcm(token,m){try{await fcm.send({token,notification:{title:m.title,body:m.body},data:Object.fromEntries(Object.entries(m.data||{}).map(([k,v])=>[k,String(v)])),android:{priority:'high',notification:{channelId:'orders',tag:m.tag}}});return true}catch(e){return /not-registered|invalid-argument|invalid-registration/.test((e.code||'')+(e.message||''))?'dead':false}}
 async function pushAdmins(m){const dead=[];const w=pushOn()?DB.adminDevices.filter(d=>d.type==='web'):[],f=fcm?DB.adminDevices.filter(d=>d.type==='fcm'):[];
   const payload=JSON.stringify({title:m.title,body:m.body,url:ADMIN_URL?`${ADMIN_URL}#order=${m.data.orderId}`:undefined,tag:`adm-${m.data.type}-${m.data.orderId}`,orderId:m.data.orderId,type:m.data.type,admin:1});
@@ -118,7 +132,7 @@ async function pushUser(uid,m){if(!pushOn())return;const payload=JSON.stringify(
 function finish(o,why){o.status='ended';o.endedAt=Date.now();save();
   pushUser(o.uid,{title:'انتهى الإيجار',body:`انتهى إيجار حساب ${o.title}`,url:`${SITE_URL}/index.html#orders`,tag:'order-'+o.id}).catch(()=>{});
   pushAdmins({title:'انتهى حجز',body:`${o.title} · ${o.uname} (${o.id})`,data:{type:'ended',orderId:o.id}}).catch(()=>{})}
-function tick(){const n=Date.now();let ch=false;for(const o of Object.values(DB.orders)){
+function tick(){if(!fbReady)return;const n=Date.now();let ch=false;for(const o of Object.values(DB.orders)){
   if(o.status==='active'&&o.endsAt<=n)finish(o);
   else if((o.status==='pending'&&n-o.created>PENDING_TTL)||(o.status==='confirmed'&&o.codeExp<n)){o.status='expired';o.endedAt=n;ch=true}}
   if(ch)save()}
@@ -159,15 +173,22 @@ app.post('/admin/orders',admin,async(req,res)=>{const b=req.body||{},kind=String
   const id='R'+String(++DB.on).padStart(4,'0');
   const o=DB.orders[id]={id,uid:null,uname:'',postId:pid,kind,title:p.title,plat:kind==='primary_ps4'?'PS4':(p.platform||[]).join('/'),price:+a.rent||+a.sale||0,image:(p.images&&p.images[0])||'',rentTime:p.rentTime||'',status:'confirmed',created:Date.now(),confirmedAt:Date.now(),durationMs:ms,code:genCode(),codeExp:Date.now()+CODE_TTL,tries:0,manual:true};
   save();res.json({ok:true,order:admO(o)})});
-// المستخدم يدخل الكود: يُفعّل الإيجار ويبدأ العد فوراً. الكود يصلح لحجز واحد ولمرة واحدة.
-app.post('/orders/redeem',auth,(req,res)=>{
-  if(!limit('rd'+req.u.id,8,15*6e4))return res.status(429).json({error:'locked'});
-  const c=normCode(req.body.code);if(c.length!==8)return res.status(400).json({error:'bad'});
+// المستخدم يدخل الكود أو يفتح الرابط: lookup يعرض تفاصيل الحساب دون بدء العد، وredeem («متابعة») يبدأ الإيجار والعد.
+// الكود لحجز واحد ولمرة واحدة. 8 محاولات خاطئة خلال 15 دقيقة = قفل مؤقت.
+const rdFails=new Map(),RD_WIN=15*6e4,RD_MAX=8;
+const rdLocked=uid=>(rdFails.get(uid)||[]).filter(x=>Date.now()-x<RD_WIN).length>=RD_MAX;
+const rdFail=uid=>rdFails.set(uid,[...(rdFails.get(uid)||[]).filter(x=>Date.now()-x<RD_WIN),Date.now()]);
+function findUsable(req,res,code){
+  if(rdLocked(req.u.id)){res.status(429).json({error:'locked'});return null}
+  const c=normCode(code);if(c.length!==8){rdFail(req.u.id);res.status(400).json({error:'bad'});return null}
   const o=Object.values(DB.orders).find(x=>x.code===c);
-  if(!o||(o.uid&&o.uid!==req.u.id))return res.status(400).json({error:'bad'});
-  if(o.codeUsed||o.status==='active'||o.status==='ended')return res.status(409).json({error:'used'});
-  if(o.status!=='confirmed')return res.status(400).json({error:'bad'});
-  if(o.codeExp<Date.now()){o.status='expired';o.endedAt=Date.now();save();return res.status(400).json({error:'expired'})}
+  if(!o||(o.uid&&o.uid!==req.u.id)){rdFail(req.u.id);res.status(400).json({error:'bad'});return null}
+  if(o.codeUsed||o.status==='active'||o.status==='ended'){res.status(409).json({error:'used'});return null}
+  if(o.status!=='confirmed'){res.status(400).json({error:'bad'});return null}
+  if(o.codeExp<Date.now()){o.status='expired';o.endedAt=Date.now();save();res.status(400).json({error:'expired'});return null}
+  return o}
+app.get('/orders/lookup',auth,(req,res)=>{const o=findUsable(req,res,req.query.code);if(o)res.json({ok:true,order:pubO(o)})});
+app.post('/orders/redeem',auth,(req,res)=>{const o=findUsable(req,res,req.body.code);if(!o)return;
   o.uid=req.u.id;o.uname=req.u.name;o.status='active';o.codeUsed=true;o.startedAt=Date.now();o.endsAt=o.startedAt+o.durationMs;save();
   res.json({ok:true,now:Date.now(),order:pubO(o)})});
 // ----- إدارة (x-admin-key) -----
@@ -184,4 +205,4 @@ app.post('/admin/devices',admin,(req,res)=>{const b=req.body||{};
 app.delete('/admin/devices',admin,(req,res)=>{const k=String((req.body||{}).id||'');DB.adminDevices=DB.adminDevices.filter(d=>d.token!==k&&!(d.sub&&d.sub.endpoint===k));save();res.json({ok:true})});
 app.get('/health',(req,res)=>res.json({ok:true}));
 
-app.listen(process.env.PORT||3000,()=>console.log('API up'));
+loadRentals().then(()=>app.listen(process.env.PORT||3000,()=>console.log('API up')));

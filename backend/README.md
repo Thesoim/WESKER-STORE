@@ -20,9 +20,16 @@ Node.js 18+ ثم `npm install` و`npm start`.
 - الموقع يقرأ حالة الحجز الحالية من `GET /holds` ويعرضها فوق بيانات الحسابات.
 - متغيرات اختيارية: `PENDING_TTL_HOURS` (12) مهلة تأكيد الطلب، `CODE_TTL_HOURS` (48) صلاحية الكود غير المستخدم.
 
-## إشعارات الأدمن
-- APK: `FIREBASE_SERVICE_ACCOUNT` (JSON حساب الخدمة) + `npm install` (firebase-admin اختياري).
-- متصفح: يعمل بنفس مفاتيح VAPID. `ADMIN_URL` اختياري لرابط يفتح الحجز.
+## Firebase (للحجز والعدّ التنازلي فقط)
+الحجوزات وأكواد التفعيل والعدّ التنازلي (اسم اللعبة وصورتها وحالة الإيجار) تُحفظ في Realtime Database بدل ملف محلي، فلا تضيع عند إعادة تشغيل الاستضافة.
+1. Firebase Console ← Project settings ← Service accounts ← **Generate new private key**، وضع محتوى الملف كاملاً في المتغير `FIREBASE_SERVICE_ACCOUNT`.
+2. `FIREBASE_DATABASE_URL=https://wesker-store-default-rtdb.firebaseio.com` (هو الافتراضي).
+3. Realtime Database ← Rules ← الصق محتوى `database.rules.json` (يمنع أي وصول مباشر؛ الخادم وحده يقرأ ويكتب).
+4. المسار المستخدم: `rentals/orders/<رقم الطلب>` و`rentals/counter`. عند أول تشغيل مع قاعدة فارغة تُنقل الحجوزات القديمة (إن وُجدت) تلقائياً.
+نفس الحساب يرسل إشعارات FCM لتطبيق الأدمن. غير ذلك لا يُربط بـ Firebase (الدخول والتعليقات والتقييمات تبقى على الخادم).
 
-> التخزين في `data.json`: استخدم قرصاً دائماً (Persistent Disk) كي لا تضيع الحجوزات والاشتراكات عند إعادة التشغيل.
+## إشعارات الأدمن
+- APK: `FIREBASE_SERVICE_ACCOUNT` + `npm install`. متصفح: مفاتيح VAPID نفسها، و`ADMIN_URL` اختياري لرابط يفتح الحجز.
+
+> `data.json` يحفظ المستخدمين والتعليقات والاشتراكات؛ استخدم قرصاً دائماً (Persistent Disk) كي لا تضيع.
 > iPhone: الإشعارات بعد إضافة الموقع إلى الشاشة الرئيسية (iOS 16.4+).

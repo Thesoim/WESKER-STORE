@@ -3,17 +3,19 @@ window.PAGE='index';
 const F={q:'',plat:'',g:'',sort:'',mode:'',sf:false};
 const act=()=>F.q||F.plat||F.g||F.sort||F.mode;
 function list(){let r=POSTS.filter(p=>(!F.plat||p.platform.includes(F.plat))&&(!F.g||p.genres.includes(F.g))&&p.title.toLowerCase().includes(F.q.toLowerCase())&&(!F.mode||p.accounts.some(a=>a[F.mode])));
-  if(F.sort==='oldest')r.sort((a,b)=>a.created-b.created);if(F.sort==='newest')r.sort((a,b)=>b.created-a.created);return prioritize(r)}
+  if(F.sort==='oldest')r.sort((a,b)=>a.created-b.created);if(F.sort==='newest')r.sort((a,b)=>b.created-a.created);return F.sort?r:prioritize(r,F.g)}
 const cardH=p=>{const r=rating(p),av=p.accounts.some(a=>st(a)==='available')?'available':'reserved';
   return `<a class="card" href="${BASE}games/${esc(p.id)}.html"><div class="im">${main(p)?`<img src="${esc(main(p))}" alt="${esc(p.title)}" loading="lazy">`:`<div class="ph">${esc(p.title)}</div>`}<span class="tag">${esc(plats(p))}</span><span class="ms ${av}">${t(av==='available'?'avail':'reserved')}</span><button class="fav ${S.fav.includes(p.id)?'on':''}" data-fav="${esc(p.id)}" aria-label="fav">${IC.heart}</button></div><div class="meta"><div class="t">${esc(p.title)}</div><div class="p">${t('from')} ${price(minP(p))}</div>${r?`<div class="rt">${IC.star}${r.avg.toFixed(1)}</div>`:''}</div></a>`};
-const grid=a=>a.length?`<div class="grid">${prioritize(a).map(cardH).join('')}</div>`:`<p class="empty">${t('empty')}</p>`;
-const hasPinned=p=>(p.accounts||[]).some(a=>a.pinned===true);
-const prioritize=a=>[...a].sort((x,y)=>Number(hasPinned(y))-Number(hasPinned(x))||((y.created||0)-(x.created||0)));
-const row=(title,arr,g)=>arr.length?`<section><div class="rh"><h2>${esc(title)}</h2>${g?`<button data-see="${esc(g)}">${t('seeAll')}</button>`:''}</div><div class="rail">${prioritize(arr).map(cardH).join('')}</div></section>`:'';
+const grid=a=>a.length?`<div class="grid">${a.map(cardH).join('')}</div>`:`<p class="empty">${t('empty')}</p>`;
+// التثبيت داخل الصنف فقط: الحساب المثبت يتقدم في قسم الصنف الذي ثُبّت فيه (pinGenres) ولا يتأثر به غيره.
+const hasPinned=p=>(p.accounts||[]).some(x=>x.pinned===true);
+const pinnedIn=(p,g)=>!!g&&hasPinned(p)&&(!(p.pinGenres&&p.pinGenres.length)||p.pinGenres.includes(g));
+const prioritize=(arr,g)=>g?[...arr].sort((x,y)=>Number(pinnedIn(y,g))-Number(pinnedIn(x,g))||((y.created||0)-(x.created||0))):[...arr];
+const row=(title,arr,g)=>arr.length?`<section><div class="rh"><h2>${esc(title)}</h2>${g?`<button data-see="${esc(g)}">${t('seeAll')}</button>`:''}</div><div class="rail">${prioritize(arr,g&&g!=='*'?g:null).map(cardH).join('')}</div></section>`:'';
 function body(){
   if(window.LOADFAIL)return `<p class="empty">${t('loadFail')}</p>`;
   if(act())return grid(list());
-  let h=SL.html()+OFR.homeRow()+row(t('recent'),[...POSTS].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,10))+row(t('allRow'),prioritize(POSTS).slice(0,12),'*');genres().forEach(g=>{h+=row(g,prioritize(POSTS.filter(p=>p.genres.includes(g))),g)});
+  let h=SL.html()+OFR.homeRow()+row(t('recent'),[...POSTS].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,10))+row(t('allRow'),POSTS.slice(0,12),'*');genres().forEach(g=>{h+=row(g,POSTS.filter(p=>p.genres.includes(g)),g)});
   return h||`<p class="empty">${t('noPosts')}</p>`}
 const chip=(a,v,l,on)=>`<button data-${a}="${esc(v)}" class="${on?'on':''}">${esc(l)}</button>`;
 const segH=()=>[['',t('all')],['PS4','PS4'],['PS5','PS5']].map(([v,l])=>chip('plat',v,l,F.plat===v)).join('');
@@ -35,7 +37,7 @@ function view(){chrome();const A=$('#app'),r=S.route;
   else if(r==='set')A.innerHTML=`<h2>${t('set')}</h2><b style="display:block;margin:12px 0 6px">${t('lang')}</b><div class="chips"><button data-lang="ar" class="${S.lang==='ar'?'on':''}">العربية</button><button data-lang="en" class="${S.lang==='en'?'on':''}">English</button></div>${NF.settingsHTML()}`;
   else if(r==='orders')OR.view(A);
   else if(r==='offers')OFR.view(A);
-  else if(r==='sup')A.innerHTML=`<h2>${t('sup')}</h2><pre>${t('supText')}</pre><a class="btn red wa" href="${wa('')}" target="_blank" rel="noopener">${IC.wa}${t('chat')}</a>`}
+  else if(r==='sup')A.innerHTML=`<h2>${t('sup')}</h2><pre>${t('supText')}</pre><a class="btn red wa" href="${wa('')}" target="_blank" rel="noopener">${IC.wa}${t('chat')}</a>${GD.html()}`}
 window.onRoute=()=>{if(!$('#sheet').hidden&&!window._rr)return;view()};
 document.addEventListener('click',e=>{const d=e.target.closest('[data-plat],[data-g],[data-f],[data-see],[data-act]');
   if(!d){if(!e.target.closest('.search,.sf')&&F.sf&&S.route==='home'){F.sf=false;const s=$('#sf');if(s)s.hidden=true}return}
@@ -47,6 +49,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-plat],[dat
   if(D.act==='sf'){F.sf=!F.sf;$('#sf').hidden=!F.sf}
   if(D.act==='filter')filterSheet();
   if(D.act==='reset'){Object.assign(F,{plat:'',g:'',sort:'',mode:''});refresh();filterSheet()}});
-const hashRoute=()=>{const h=location.hash.slice(1);if(h==='home'||h==='categories')Object.assign(F,{q:'',plat:'',g:'',sort:'',mode:''});S.route=['fav','cart','set','sup','orders','offers'].includes(h)?h:'home';window._rr=1;view();window._rr=0;if(h==='categories')filterSheet()};
+const hashRoute=()=>{let h=location.hash.slice(1);const mc=/^code=([A-Za-z0-9-]{6,14})$/.exec(h);
+  if(mc){try{sessionStorage.setItem('wk-code',mc[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#orders');h='orders'}
+  if(h==='home'||h==='categories')Object.assign(F,{q:'',plat:'',g:'',sort:'',mode:''});S.route=['fav','cart','set','sup','orders','offers'].includes(h)?h:'home';window._rr=1;view();window._rr=0;if(h==='categories')filterSheet()};
 addEventListener('hashchange',hashRoute);
 (async()=>{await Promise.all([loadPosts(),loadStats(),SL.load(),OFR.load()]);await loadHolds();initNotifications();hashRoute()})();

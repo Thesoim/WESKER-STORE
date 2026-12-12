@@ -32,3 +32,4 @@ IC.pin=P('<path d="M9 3.5h6l-1 6 3 3.5H7l3-3.5zM12 13v7.5"/>','<path d="M9 3.5h6
 IC.orders=P('<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8zM9 8h6M9 12h6"/>','<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/>');
 IC.pause=P('<path d="M9 5v14M15 5v14"/>');
 IC.play=P('<path d="M8 5.5v13l10-6.5z"/>','<path d="M8 5.5v13l10-6.5z"/>');
+IC.steps=P('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>');

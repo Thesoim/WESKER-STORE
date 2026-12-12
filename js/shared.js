@@ -44,7 +44,7 @@ function chrome(){
   nav.innerHTML=`<button data-go="offers" class="${rt==='offers'?'on':''}">${IC.gift}<span>${t('offersNav')}</span></button><button data-go="sup" class="${rt==='sup'?'on':''}">${IC.sup}<span>${t('sup')}</span></button><button data-go="home" class="${rt==='home'?'on':''}">${IC.home}<span>${t('home')}</span></button><button data-go="orders" class="${rt==='orders'?'on':''}">${IC.orders}${nb?`<i class="nb">${nb}</i>`:''}<span>${t('myOrders')}</span></button>`}
 function go(k){$('#drawer').hidden=true;close(true);if(window.PAGE==='index'){S.route=k;location.hash=k==='home'?'':k;window.onRoute&&window.onRoute();scrollTo(0,0)}else location.href=BASE+'index.html#'+k}
 function open(html){const s=$('#sheet');s.innerHTML=`<div class="panel"><button class="x" data-close aria-label="close">${IC.x}</button>${html}</div>`;s.hidden=false;document.body.style.overflow='hidden'}
-function close(silent){$('#sheet').hidden=true;document.body.style.overflow='';if(!silent&&window.onRoute&&window.PAGE==='index')window.onRoute()}
+function close(silent){document.querySelectorAll('#sheet video').forEach(v=>v.pause());$('#sheet').hidden=true;document.body.style.overflow='';if(!silent&&window.onRoute&&window.PAGE==='index')window.onRoute()}
 document.addEventListener('click',e=>{
   const d=e.target.closest('[data-fav],[data-go],[data-act],[data-add],[data-rm],[data-lang],[data-close],[data-bnav],#drawer,#sheet');if(!d)return;const D=d.dataset;
   if(d.id==='drawer'){if(e.target===d)d.hidden=true;return}
