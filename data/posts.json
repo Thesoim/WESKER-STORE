@@ -1,5 +1,5 @@
 {
- "updated": 1797076961190,
+ "updated": 1797077143621,
  "posts": [
   {
    "id": "pmxgrnla1ew0",
@@ -2416,12 +2416,12 @@
      "sale": null,
      "status": "reserved",
      "until": 1798286232145,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": false
     }
    ],
    "created": 1796595959850,
-   "updated": 1797076908790,
+   "updated": 1797077142538,
    "by": "Thesoim",
    "pinGenres": [],
    "completionTime": "",
