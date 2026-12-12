@@ -1,6 +1,60 @@
 {
- "updated": 1797077536502,
+ "updated": 1797078116554,
  "posts": [
+  {
+   "id": "pmxkdwqv7ei7",
+   "title": "mafia: trilogy",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "مغامرات"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "30 يوم",
+   "images": [
+    "images/posts/pmxkdwqv7ei7/mxkdwqv70.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797078115790,
+   "updated": 1797078115790,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxgrnla1ew0",
    "title": "Bloodborne [ ] Uncharted: The Nathan Drake Collection™ Fallout 76",
