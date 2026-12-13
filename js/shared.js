@@ -35,7 +35,7 @@ function chrome(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
   const u=ls.get('user',null);
   $('#top').innerHTML=`<div class="hg"><button class="btn ic" data-go="cart" aria-label="${t('cart')}">${IC.cart}${S.cart.length?`<span class="badge">${S.cart.length}</span>`:''}</button><button class="btn ic ${u?'me':''}" data-act="${u?'account':'login'}" aria-label="${t('login')}">${u&&safeImg(u.picture)?`<img class="av" src="${safeImg(u.picture)}" referrerpolicy="no-referrer" alt="">`:u?`<span class="av">${esc((u.name||'?')[0])}</span>`:IC.user}</button></div>
-  <a class="logo" href="${BASE}index.html"><b>WESKER</b> <i>STORE</i><small>PLAYSTATION RENTAL</small></a>
+  <a class="logo" href="${BASE}index.html" aria-label="WESKER STORE"><img src="${BASE}images/logo.png" alt="WESKER STORE" width="720" height="182" decoding="async"></a>
   <div class="hg e"><button class="btn ic" data-act="menu" aria-label="${t('menu')}">${IC.menu}</button></div>`;
   const items=[['home','home'],['fav','heart'],['set','gear'],['sup','sup']];
   $('#drawer').innerHTML=`<nav>${items.map(([k,i])=>`<button data-go="${k}" class="${S.route===k?'on':''}">${IC[i]}${t(k)}</button>`).join('')}<button data-act="help">${IC.help}${t('help')}</button><span class="sp"></span>${u?`<button data-act="account">${IC.user}${esc(u.name)}</button>`:`<button data-act="login">${IC.user}${t('login')}</button>`}</nav>`;

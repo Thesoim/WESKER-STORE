@@ -15,7 +15,7 @@ const row=(title,arr,g)=>arr.length?`<section><div class="rh"><h2>${esc(title)}<
 function body(){
   if(window.LOADFAIL)return `<p class="empty">${t('loadFail')}</p>`;
   if(act())return grid(list());
-  let h=SL.html()+OFR.homeRow()+row(t('recent'),[...POSTS].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,10))+row(t('allRow'),POSTS.slice(0,12),'*');genres().forEach(g=>{h+=row(g,POSTS.filter(p=>p.genres.includes(g)),g)});
+  let h=SL.html()+OFR.homeRow()+row(t('allRow'),POSTS.slice(0,12),'*');genres().forEach(g=>{h+=row(g,POSTS.filter(p=>p.genres.includes(g)),g)});
   return h||`<p class="empty">${t('noPosts')}</p>`}
 const chip=(a,v,l,on)=>`<button data-${a}="${esc(v)}" class="${on?'on':''}">${esc(l)}</button>`;
 const segH=()=>[['',t('all')],['PS4','PS4'],['PS5','PS5']].map(([v,l])=>chip('plat',v,l,F.plat===v)).join('');
