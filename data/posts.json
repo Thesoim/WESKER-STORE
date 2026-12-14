@@ -1,5 +1,5 @@
 {
- "updated": 1797247456794,
+ "updated": 1797248269251,
  "posts": [
   {
    "id": "pmxn4s8668ul",
@@ -870,15 +870,15 @@
     {
      "kind": "secondary",
      "rent": 15000,
-     "sale": null,
+     "sale": 60000,
      "status": "reserved",
      "until": 1797678116168,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": false
     }
    ],
    "created": 1796671965668,
-   "updated": 1797246116168,
+   "updated": 1797248267369,
    "by": "Thesoim",
    "pinGenres": [],
    "trailer": {
