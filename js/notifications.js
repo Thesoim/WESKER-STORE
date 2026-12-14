@@ -19,8 +19,8 @@ const NF={
       let sub=await reg.pushManager.getSubscription();
       const mk=()=>reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:NF.bytes(publicKey)});
       if(!sub)sub=await mk();
-      let r=await fetch(NF.api()+'/push/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
-      if(!r.ok&&r.status===400){await sub.unsubscribe();sub=await mk();r=await fetch(NF.api()+'/push/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)})}
+      let r=await fetch(NF.api()+'/push/subscribe',{method:'POST',headers:AUTH.headers(),body:JSON.stringify(sub)});
+      if(!r.ok&&r.status===400){await sub.unsubscribe();sub=await mk();r=await fetch(NF.api()+'/push/subscribe',{method:'POST',headers:AUTH.headers(),body:JSON.stringify(sub)})}
       NF.pushActive=r.ok;return r.ok}catch(e){console.warn('push:',e);return false}},
   async unsubscribe(){try{const reg=await navigator.serviceWorker.getRegistration(BASE||'./');const sub=reg&&await reg.pushManager.getSubscription();
       if(sub){if(NF.api())fetch(NF.api()+'/push/subscribe',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}}catch(e){}NF.pushActive=false},
@@ -28,7 +28,7 @@ const NF={
     if(!NF.supported()){toast(t('notifNA'));return false}
     const p=await Notification.requestPermission();NF.hidePrompt();
     if(p!=='granted'){NF.set('off');toast(t('notifDenied'));return false}
-    NF.set('on');const ok=await NF.subscribe();if(!ok)NF.startPolling();toast(t('notifOn'));NF.refreshSettings();return true},
+    NF.set('on');const ok=await NF.subscribe();if(!ok)NF.startPolling();toast(t('notifOn'));NF.show(t('notifTestT'),t('notifTestB'),new URL(BASE+'index.html',location.href).href,'wk-welcome');NF.refreshSettings();return true},
   async disable(){NF.set('off');NF.stopPolling();await NF.unsubscribe();toast(t('notifOff'));NF.refreshSettings()},
   async toggle(){if(NF.enabled())return NF.disable();if(NF.supported()&&Notification.permission==='denied')return toast(t('notifDenied'));return NF.enable()},
   async show(title,body,url,tag,image){try{const r=await navigator.serviceWorker.ready;await r.showNotification(title,{body,icon:BASE+'icon-192.png',badge:BASE+'icon-192.png',image:image||undefined,tag,renotify:true,dir:'rtl',lang:'ar',vibrate:[120,60,120],data:{url}})}catch(e){}},
