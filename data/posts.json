@@ -1,6 +1,60 @@
 {
- "updated": 1797244106608,
+ "updated": 1797244188637,
  "posts": [
+  {
+   "id": "pmxn4s8668ul",
+   "title": "mafia: trilogy",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "مغامرات"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "30 يوم",
+   "images": [
+    "images/posts/pmxn4s8668ul/mxn4s8660.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797244187834,
+   "updated": 1797244187834,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxn4qgt6kpx",
    "title": "DRAGON BALL XENOVERSE 1 & 2",
