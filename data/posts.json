@@ -1,5 +1,5 @@
 {
- "updated": 1797252261940,
+ "updated": 1797252273819,
  "posts": [
   {
    "id": "pmxn4s8668ul",
@@ -3644,7 +3644,7 @@
      "sale": null,
      "status": "reserved",
      "until": 1797425058319,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": true
     },
     {
@@ -3658,7 +3658,7 @@
     }
    ],
    "created": 1796584149976,
-   "updated": 1797252258319,
+   "updated": 1797252272475,
    "by": "Thesoim",
    "pinGenres": [],
    "completionTime": "",
