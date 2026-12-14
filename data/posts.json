@@ -1,6 +1,50 @@
 {
- "updated": 1797243745718,
+ "updated": 1797243962744,
  "posts": [
+  {
+   "id": "pmxn4ne24sed",
+   "title": "Fatal Frame 2: Crimson Butterfly  Remake",
+   "platform": [
+    "PS5"
+   ],
+   "genres": [
+    "رعب"
+   ],
+   "pinGenres": [],
+   "arabic": true,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "15 يوم",
+   "images": [
+    "images/posts/pmxn4ne24sed/mxn4ne240.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797243961943,
+   "updated": 1797243961943,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxgrnla1ew0",
    "title": "Bloodborne [ ] Uncharted: The Nathan Drake Collection™ Fallout 76",
