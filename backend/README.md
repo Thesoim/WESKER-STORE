@@ -1,35 +1,44 @@
-# WESKER STORE API
+# WESKER STORE — الخادم (API)
 
-Node.js 18+ ثم `npm install` و`npm start`.
+يشغّل: **الحسابات** (اسم + يوزر + كلمة سر)، **التقييمات والتعليقات** (القراءة للجميع والكتابة للأعضاء)، **المفضلة المرتبطة بالحساب**، **المشاهدات**، و**إشعارات الحسابات الجديدة** (Web Push).
+لا يحتاج بريداً ولا SMTP. الاعتماد الوحيد: `web-push`، ويُضاف `firebase-admin` تلقائياً للحفظ الدائم.
 
-## المتغيرات الأساسية
-- `SECRET` مفتاح توقيع الجلسات (نص عشوائي طويل)
-- `SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM` لإرسال كود الدخول
-- `ORIGIN=https://weskerstore.com` و`SITE_URL=https://weskerstore.com`
-- `ADMIN_NOTIFY_KEY` مفتاح الإدارة (يضعه المدير في تطبيق الأدمن)
+## 1) التشغيل (Render مثلاً)
+1. ارفع مجلد `backend` كخدمة **Web Service** (Node 18+): `Build: npm install` و `Start: npm start`.
+2. أضف المتغيرات (Environment):
 
-## إشعارات الحسابات الجديدة (Web Push)
-`npx web-push generate-vapid-keys` ثم `VAPID_PUBLIC_KEY` و`VAPID_PRIVATE_KEY` و`VAPID_SUBJECT=mailto:admin@weskerstore.com`.
-الخادم يراقب `data/posts.json` كل دقيقة ويرسل إشعاراً لكل المشتركين عند أي حساب جديد (بدون تكرار).
+| المتغير | الوصف |
+|---|---|
+| `SECRET` | **إلزامي.** نص عشوائي طويل (32 حرفاً فأكثر) لتوقيع جلسات الأعضاء |
+| `ORIGIN` | نطاق موقعك، مثال `https://weskerstore.com` (يمكن أكثر من نطاق بفاصلة). الافتراضي `*` |
+| `SITE_URL` | `https://weskerstore.com` (يُستخدم في روابط الإشعارات ومراقبة المنشورات الجديدة) |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | مفاتيح الإشعارات. تولّدها بالأمر `npx web-push generate-vapid-keys` |
+| `VAPID_SUBJECT` | اختياري: `mailto:you@example.com` |
+| `ADMIN_NOTIFY_KEY` | مفتاح سري يستخدمه تطبيق الأدمن لإرسال الإشعار فور النشر |
+| `FIREBASE_SERVICE_ACCOUNT` | **موصى به:** محتوى ملف الـ service account (JSON في سطر واحد) لحفظ الحسابات والتقييمات بشكل دائم |
+| `FIREBASE_DATABASE_URL` | افتراضياً `https://wesker-store-default-rtdb.firebaseio.com` |
 
-## الحجوزات وأكواد التفعيل
-- المستخدم يطلب الحجز (`POST /orders`) أو الأدمن ينشئ حجزاً يدوياً (`POST /admin/orders`).
-- الأدمن يؤكد ويحدد الأيام فيُولَّد كود 8 رموز فريد (`/admin/orders/:id/confirm`).
-- المستخدم يدخل الكود (`POST /orders/redeem`) فيبدأ العد. الكود لمرة واحدة، وللمحاولات الخاطئة حدّ (5 ثم قفل 15 دقيقة).
-- عند الانتهاء (فحص كل 15 ثانية): إشعار للمستخدم (Web Push مرتبط بحسابه) وإشعار للأدمن، ويعود الحساب متاحاً تلقائياً.
-- الموقع يقرأ حالة الحجز الحالية من `GET /holds` ويعرضها فوق بيانات الحسابات.
-- متغيرات اختيارية: `PENDING_TTL_HOURS` (12) مهلة تأكيد الطلب، `CODE_TTL_HOURS` (48) صلاحية الكود غير المستخدم.
+3. بعد التشغيل ضع رابط الخادم في `js/config.js` بالموقع:
+```js
+API_URL:"https://اسم-خدمتك.onrender.com"
+```
+> **مهم:** بدون `API_URL` يعمل الموقع بوضع تجريبي (الحسابات والتقييمات داخل متصفح كل زائر فقط). لتكون الحسابات حقيقية وفريدة لكل شخص يجب تشغيل الخادم ووضع الرابط.
 
-## Firebase (للحجز والعدّ التنازلي فقط)
-الحجوزات وأكواد التفعيل والعدّ التنازلي (اسم اللعبة وصورتها وحالة الإيجار) تُحفظ في Realtime Database بدل ملف محلي، فلا تضيع عند إعادة تشغيل الاستضافة.
-1. Firebase Console ← Project settings ← Service accounts ← **Generate new private key**، وضع محتوى الملف كاملاً في المتغير `FIREBASE_SERVICE_ACCOUNT`.
-2. `FIREBASE_DATABASE_URL=https://wesker-store-default-rtdb.firebaseio.com` (هو الافتراضي).
-3. Realtime Database ← Rules ← الصق محتوى `database.rules.json` (يمنع أي وصول مباشر؛ الخادم وحده يقرأ ويكتب).
-4. المسار المستخدم: `rentals/orders/<رقم الطلب>` و`rentals/counter`. عند أول تشغيل مع قاعدة فارغة تُنقل الحجوزات القديمة (إن وُجدت) تلقائياً.
-نفس الحساب يرسل إشعارات FCM لتطبيق الأدمن. غير ذلك لا يُربط بـ Firebase (الدخول والتعليقات والتقييمات تبقى على الخادم).
+## 2) حفظ البيانات
+- بدون Firebase تُحفظ البيانات في `data.json` على قرص الخادم (استضافات مجانية تمسحه عند إعادة النشر).
+- مع `FIREBASE_SERVICE_ACCOUNT` تُحفظ كل البيانات في Realtime Database تحت المسار `site/` ولا تضيع أبداً. اجعل قواعد القاعدة من `database.rules.json` (الخادم وحده يصل إليها).
 
-## إشعارات الأدمن
-- APK: `FIREBASE_SERVICE_ACCOUNT` + `npm install`. متصفح: مفاتيح VAPID نفسها، و`ADMIN_URL` اختياري لرابط يفتح الحجز.
+## 3) الحسابات
+- اليوزر: حروف إنجليزية صغيرة وأرقام و `_` (3–20) وغير مكرر (لا يفرق بين الكبير والصغير). كلمة السر 6–64 حرفاً وتُخزَّن مشفّرة (scrypt).
+- حماية: حد للمحاولات (تسجيل/دخول)، ردود موحّدة لا تكشف وجود اليوزر.
+- لا يوجد استرجاع كلمة سر بالبريد؛ العضو يغيّرها من «ملفي الشخصي › الحماية».
 
-> `data.json` يحفظ المستخدمين والتعليقات والاشتراكات؛ استخدم قرصاً دائماً (Persistent Disk) كي لا تضيع.
-> iPhone: الإشعارات بعد إضافة الموقع إلى الشاشة الرئيسية (iOS 16.4+).
+## 4) الإشعارات
+- مراقب تلقائي كل دقيقة يقرأ `data/posts.json` وأي منشور جديد يُرسَل إشعاره مرة واحدة لكل من فعّل الإشعارات.
+- تطبيق الأدمن يرسل الإشعار فوراً عبر `POST /push/notify` (مع `x-admin-key`) ولا يتكرر لنفس المنشور.
+- آيفون: الإشعارات تعمل بعد «إضافة إلى الشاشة الرئيسية» (iOS 16.4+).
+
+## 5) المسارات
+`POST /auth/register` · `POST /auth/login` · `GET /auth/check?username=` · `GET /me` · `POST /auth/password` ·
+`GET /reviews/:postId` (علني) · `PUT|DELETE /reviews/:postId` · `GET /my/reviews` · `GET|PUT /favs` · `GET /stats` · `POST /view/:postId` ·
+`GET /push/public-key` · `POST|DELETE /push/subscribe` · `GET /push/stats` و `POST /push/notify` (إدارة) · `GET /health`

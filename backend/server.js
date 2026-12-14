@@ -1,208 +1,337 @@
-// خادم الموقع: حسابات بكود البريد، تعليقات (للأعضاء فقط)، تقييمات، مشاهدات.
-// التشغيل: npm i && node server.js     (Render/Railway/VPS)
-// المتغيرات: SECRET (نص عشوائي طويل)، ORIGIN (رابط موقعك)، SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM
-// ملاحظة: يقبل أي بريد بما فيها المؤقت (mohmal). التخزين في data.json — للإنتاج استخدم قاعدة بيانات.
-const express=require('express'),cors=require('cors'),crypto=require('crypto'),fs=require('fs'),nodemailer=require('nodemailer'),webpush=require('web-push');
-const {SECRET,ORIGIN='*',SMTP_HOST,SMTP_PORT=587,SMTP_USER,SMTP_PASS,MAIL_FROM,VAPID_PUBLIC_KEY,VAPID_PRIVATE_KEY,VAPID_SUBJECT='mailto:admin@weskerstore.com',ADMIN_NOTIFY_KEY}=process.env;
-if(!SECRET||!SMTP_HOST){console.error('Set SECRET and SMTP_* variables');process.exit(1)}
-const mail=nodemailer.createTransport({host:SMTP_HOST,port:+SMTP_PORT,secure:+SMTP_PORT===465,auth:{user:SMTP_USER,pass:SMTP_PASS}});
-const app=express();app.set('trust proxy',1);app.use(express.json({limit:'4kb'}));app.use(cors({origin:ORIGIN}));
-if(VAPID_PUBLIC_KEY&&VAPID_PRIVATE_KEY)webpush.setVapidDetails(VAPID_SUBJECT,VAPID_PUBLIC_KEY,VAPID_PRIVATE_KEY);
-let DB={n:0,users:{},comments:{},views:{},ratings:{},pushSubscriptions:[]};try{DB={...DB,...JSON.parse(fs.readFileSync('data.json'))}}catch{}
-DB.pushSubscriptions=Array.isArray(DB.pushSubscriptions)?DB.pushSubscriptions:[];
-// ---- Firebase Realtime Database: يُستخدم فقط لنظام الحجز والعدّ التنازلي (rentals/*): اسم اللعبة وصورتها والكود والمدة والحالة.
-// يعمل عند ضبط FIREBASE_SERVICE_ACCOUNT. بدونه تُحفظ الحجوزات في data.json (وضع تطوير).
-let fdb=null,fbReady=true,fbCounter=0,fbTimer=null;const fbSent=new Map();
-const save=()=>{const c={...DB};if(fdb){delete c.orders;delete c.on}fs.writeFile('data.json',JSON.stringify(c),()=>{});if(fdb)queueSync()};
-function queueSync(){if(fbTimer||!fbReady)return;fbTimer=setTimeout(async()=>{fbTimer=null;
-  try{const upd={},sent=new Map();for(const[id,o]of Object.entries(DB.orders||{})){const j=JSON.stringify(o);if(fbSent.get(id)!==j){upd['rentals/orders/'+id]={...JSON.parse(j),gameName:o.title,imageUrl:o.image?`${SITE_URL}/${o.image}`:null};sent.set(id,j)}}
-    if(DB.on!==fbCounter)upd['rentals/counter']=DB.on;
-    if(Object.keys(upd).length){await fdb.ref().update(upd);sent.forEach((j,id)=>fbSent.set(id,j));fbCounter=DB.on}}
-  catch(e){console.error('RTDB sync failed:',e.message);setTimeout(queueSync,5000)}},250)}
-async function loadRentals(){if(!fdb)return;fbReady=false;
-  try{const v=(await fdb.ref('rentals').once('value')).val()||{};const local=DB.orders||{};DB.orders=v.orders||local;
-    DB.on=Math.max(+v.counter||0,+DB.on||0,...Object.keys(DB.orders).map(k=>+String(k).slice(1)||0));
-    for(const[id,o]of Object.entries(v.orders||{}))fbSent.set(id,JSON.stringify(o));fbCounter=+v.counter||0;
-    fbReady=true;queueSync();console.log('RTDB rentals loaded:',Object.keys(DB.orders).length)}
-  catch(e){console.error('RTDB load failed:',e.message);process.exit(1)}}
-const sign=b=>crypto.createHmac('sha256',SECRET).update(b).digest('base64url');
-const token=id=>{const b=Buffer.from(JSON.stringify({id,exp:Date.now()+90*864e5})).toString('base64url');return b+'.'+sign(b)};
-const byId=id=>Object.values(DB.users).find(u=>u.id===id);
-function userFrom(req){const [b,s]=(req.headers.authorization||'').slice(7).split('.');if(!b||s!==sign(b))return null;let p;try{p=JSON.parse(Buffer.from(b,'base64url'))}catch{return null}const u=byId(p.id);return p.exp<Date.now()||!u?null:u}
-function auth(req,res,next){const [b,s]=(req.headers.authorization||'').slice(7).split('.');if(!b||s!==sign(b))return res.status(401).json({error:'auth'});
-  let p;try{p=JSON.parse(Buffer.from(b,'base64url'))}catch{return res.status(401).json({error:'auth'})}const u=byId(p.id);if(p.exp<Date.now()||!u)return res.status(401).json({error:'auth'});req.u=u;next()}
-const hits=new Map();const limit=(k,max,ms)=>{const n=Date.now(),a=(hits.get(k)||[]).filter(x=>n-x<ms);if(a.length>=max)return false;hits.set(k,[...a,n]);return true};
-const codes=new Map(),hm=(e,c)=>crypto.createHmac('sha256',SECRET).update(e+':'+c).digest('hex');
-const okMail=e=>/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(e||'')&&e.length<120;
-app.post('/auth/send-code',async(req,res)=>{const e=String(req.body.email||'').trim().toLowerCase();if(!okMail(e))return res.status(400).json({error:'email'});
-  if(!limit('m'+e,3,6e5)||!limit('i'+req.ip,10,6e5))return res.status(429).json({error:'slow'});
-  const code=String(crypto.randomInt(100000,1000000));codes.set(e,{h:hm(e,code),exp:Date.now()+6e5,tries:0});
-  try{await mail.sendMail({from:MAIL_FROM||SMTP_USER,to:e,subject:'WESKER STORE - كود التحقق',text:`كود التحقق: ${code}\nصالح لمدة 10 دقائق.`})}catch{return res.status(502).json({error:'mail'})}
-  const u=DB.users[e];res.json({exists:!!u,name:u&&u.name})});
-app.post('/auth/verify',(req,res)=>{const e=String(req.body.email||'').trim().toLowerCase(),c=codes.get(e);
-  if(!c||c.exp<Date.now()||c.tries>=5)return res.status(400).json({error:'bad'});c.tries++;
-  const a=Buffer.from(c.h),b=Buffer.from(hm(e,String(req.body.code)));if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(400).json({error:'bad'});
-  let u=DB.users[e];if(!u){const n=String(req.body.name||'').trim();if(!/^[\p{L}\p{N} _.-]{3,20}$/u.test(n))return res.status(400).json({error:'name'});
-    if(Object.values(DB.users).some(x=>x.name.toLowerCase()===n.toLowerCase()))return res.status(409).json({error:'taken'});u=DB.users[e]={id:'WK-'+String(++DB.n).padStart(6,'0'),name:n};save()}
-  codes.delete(e);res.json({token:token(u.id),user:{id:u.id,name:u.name}})});
-app.get('/stats',(req,res)=>{const r={};for(const[id,m]of Object.entries(DB.ratings)){const v=Object.values(m);if(v.length)r[id]={avg:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}}res.json({views:DB.views,ratings:r})});
-app.post('/view/:id',(req,res)=>{const id=req.params.id.slice(0,40);if(limit('v'+req.ip+id,1,36e5)){DB.views[id]=(DB.views[id]||0)+1;save()}res.json({ok:true})});
-app.get('/rate/:id',auth,(req,res)=>res.json({stars:(DB.ratings[req.params.id]||{})[req.u.id]||0}));
-app.post('/rate/:id',auth,(req,res)=>{const n=+req.body.stars;if(!(n>=1&&n<=5))return res.status(400).json({error:'bad'});(DB.ratings[req.params.id]=DB.ratings[req.params.id]||{})[req.u.id]=Math.round(n);save();res.json({ok:true})});
-app.get('/comments/:g',auth,(req,res)=>res.json(DB.comments[req.params.g]||[]));
-app.post('/comments/:g',auth,(req,res)=>{const tx=String(req.body.text||'').trim().slice(0,300);if(!tx)return res.status(400).json({error:'bad'});if(!limit('c'+req.u.id,1,1e4))return res.status(429).json({error:'slow'});
-  const a=DB.comments[req.params.g]=DB.comments[req.params.g]||[];a.unshift({id:crypto.randomUUID(),uid:req.u.id,name:req.u.name,text:tx,ts:Date.now()});DB.comments[req.params.g]=a.slice(0,500);save();res.json({ok:true})});
-app.delete('/comments/:g/:id',auth,(req,res)=>{const a=DB.comments[req.params.g]||[],c=a.find(x=>x.id===req.params.id);if(!c||c.uid!==req.u.id)return res.status(403).json({error:'forbidden'});DB.comments[req.params.g]=a.filter(x=>x!==c);save();res.json({ok:true})});
+// WESKER STORE API
+// حسابات (اسم + يوزر + كلمة سر)، تقييمات وتعليقات علنية، مفضلة مرتبطة بالحساب، مشاهدات، وإشعارات Web Push.
+// التشغيل: npm i && npm start   (Render / Railway / VPS)
+// المتغيرات: SECRET (إلزامي)، ORIGIN، SITE_URL، VAPID_*، ADMIN_NOTIFY_KEY، FIREBASE_SERVICE_ACCOUNT (اختياري لحفظ دائم)
+'use strict';
+const http = require('http'), crypto = require('crypto'), fs = require('fs');
+let webpush = null; try { webpush = require('web-push'); } catch (e) { console.warn('web-push غير مثبت: الإشعارات معطلة'); }
 
-// ================= إشعارات الحسابات الجديدة (Web Push) =================
-// يصل الإشعار لكل شخص فعّل الإشعارات، حتى والموقع مغلق. HTTPS + مفاتيح VAPID مطلوبة.
-// آليتان تعملان معاً دون تكرار:
-//  1) مراقب تلقائي: كل دقيقة يقرأ data/posts.json من الموقع المنشور، وأي منشور جديد يُرسل له إشعار فوراً (لا يحتاج إعداد في تطبيق الأدمن).
-//  2) /push/notify: يستدعيه تطبيق الأدمن اختيارياً (مع x-admin-key).
-const SITE_URL=(process.env.SITE_URL||'https://weskerstore.com').replace(/\/$/,'');
-const POSTS_URL=process.env.POSTS_URL||SITE_URL+'/data/posts.json';
-const pushOn=()=>!!(VAPID_PUBLIC_KEY&&VAPID_PRIVATE_KEY);
-DB.notified=DB.notified||{};
-const adminOk=req=>{const a=Buffer.from(String(req.get('x-admin-key')||'')),b=Buffer.from(String(ADMIN_NOTIFY_KEY||''));return b.length>0&&a.length===b.length&&crypto.timingSafeEqual(a,b)};
-async function broadcast(msg){
-  if(!pushOn())return {sent:0,expired:0,total:0};
-  const payload=JSON.stringify(msg),subs=[...DB.pushSubscriptions];let sent=0,expired=0;
-  for(let i=0;i<subs.length;i+=50){
-    await Promise.all(subs.slice(i,i+50).map(async sub=>{try{await webpush.sendNotification(sub,payload,{TTL:86400,urgency:'high',topic:String(msg.tag||'wesker').replace(/[^A-Za-z0-9_-]/g,'').slice(0,32)||undefined});sent++}
-      catch(e){if(e.statusCode===404||e.statusCode===410){DB.pushSubscriptions=DB.pushSubscriptions.filter(x=>x.endpoint!==sub.endpoint);expired++}}}))}
-  if(expired)save();return {sent,expired,total:subs.length}}
-const money=n=>Number(n).toLocaleString('en')+' د.ع';
-function postMsg(p){const prices=(p.accounts||[]).flatMap(a=>[a.rent,a.sale]).filter(Boolean);
-  return {title:'حساب جديد: '+String(p.title).slice(0,60),body:`${(p.platform||[]).join('/')}${prices.length?' · من '+money(Math.min(...prices)):''}`,
-    url:`${SITE_URL}/games/${p.id}.html`,image:p.images&&p.images[0]?`${SITE_URL}/${p.images[0]}`:undefined,postId:p.id,tag:'wesker-'+p.id}}
-async function notifyPost(p){if(DB.notified[p.id])return null;DB.notified[p.id]=1;save();return broadcast(postMsg(p))}
-let LAST_POSTS=null;
-async function loadPostsCache(){try{const r=await fetch(POSTS_URL+'?t='+Date.now(),{headers:{'Cache-Control':'no-cache'}});if(r.ok){const j=await r.json();LAST_POSTS=j.posts||[]}}catch(e){}return LAST_POSTS}
-let watching=false;
-async function watch(){if(watching)return;watching=true;
-  try{const posts=await loadPostsCache();if(!posts||!pushOn())return;
-    if(!DB.watchInit){posts.forEach(p=>DB.notified[p.id]=1);DB.watchInit=1;save();return}  // أول تشغيل: لا نرسل عن المنشورات القديمة
-    const fresh=posts.filter(p=>!DB.notified[p.id]).sort((a,b)=>(a.created||0)-(b.created||0));
-    for(const p of fresh.slice(-5))await notifyPost(p);
-    fresh.slice(0,-5).forEach(p=>DB.notified[p.id]=1);if(fresh.length)save();
-  }catch(e){}finally{watching=false}}
-setInterval(watch,60000);setTimeout(watch,5000);
-app.get('/push/public-key',(req,res)=>{if(!pushOn())return res.status(503).json({error:'push_not_configured'});res.json({publicKey:VAPID_PUBLIC_KEY})});
-app.post('/push/subscribe',(req,res)=>{
-  if(!pushOn())return res.status(503).json({error:'push_not_configured'});
-  if(!limit('ps'+req.ip,30,6e5))return res.status(429).json({error:'slow'});
-  const sub=req.body||{};
-  if(!sub.endpoint||!/^https:\/\//.test(sub.endpoint)||String(sub.endpoint).length>600||!sub.keys||!sub.keys.p256dh||!sub.keys.auth)return res.status(400).json({error:'subscription'});
-  DB.pushSubscriptions=DB.pushSubscriptions.filter(x=>x.endpoint!==sub.endpoint);
-  const who=userFrom(req);DB.pushSubscriptions.push({endpoint:sub.endpoint,expirationTime:sub.expirationTime||null,keys:sub.keys,at:Date.now(),uid:who?who.id:null});
-  if(DB.pushSubscriptions.length>200000)DB.pushSubscriptions.shift();
-  save();res.json({ok:true})});
-app.delete('/push/subscribe',(req,res)=>{const ep=String(req.body&&req.body.endpoint||'');DB.pushSubscriptions=DB.pushSubscriptions.filter(x=>x.endpoint!==ep);save();res.json({ok:true})});
-app.get('/push/stats',(req,res)=>{if(!adminOk(req))return res.status(401).json({error:'admin_auth'});res.json({subscribers:DB.pushSubscriptions.length,watching:pushOn(),site:SITE_URL})});
-// يستدعيه الأدمن: يرسل فوراً أو بعد delay ثانية (لانتظار نشر GitHub Pages). التكرار يُمنع تلقائياً بحسب postId.
-app.post('/push/notify',async(req,res)=>{
-  if(!adminOk(req))return res.status(401).json({error:'admin_auth'});
-  if(!pushOn())return res.status(503).json({error:'push_not_configured'});
-  const b=req.body||{},url=String(b.url||SITE_URL+'/').slice(0,500);
-  if(!url.startsWith(SITE_URL+'/'))return res.status(400).json({error:'url'});
-  const msg={title:String(b.title||'WESKER STORE').slice(0,80),body:String(b.body||'تم نشر حساب جديد').slice(0,140),url,postId:String(b.postId||'').slice(0,60),tag:'wesker-'+(String(b.postId||'')||Date.now()),image:/^https:\/\//.test(b.image||'')?String(b.image).slice(0,500):undefined};
-  const delay=Math.max(0,Math.min(300,+b.delay||0));
-  const go=async()=>{if(msg.postId){if(DB.notified[msg.postId])return {skipped:true};DB.notified[msg.postId]=1;save()}return broadcast(msg)};
-  if(delay){setTimeout(()=>go().catch(()=>{}),delay*1000);return res.json({ok:true,scheduled:delay,total:DB.pushSubscriptions.length})}
-  res.json({ok:true,...await go()})});
+const {
+  SECRET, ORIGIN = '*', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY,
+  VAPID_SUBJECT = 'mailto:admin@weskerstore.com', ADMIN_NOTIFY_KEY,
+  DATA_FILE = 'data.json', PORT = 3000
+} = process.env;
+if (!SECRET || SECRET.length < 16) { console.error('ضع المتغير SECRET (نص عشوائي طويل 16 حرفاً على الأقل)'); process.exit(1); }
+const SITE_URL = (process.env.SITE_URL || 'https://weskerstore.com').replace(/\/$/, '');
+const POSTS_URL = process.env.POSTS_URL || SITE_URL + '/data/posts.json';
+const pushOn = () => !!(webpush && VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY);
+if (pushOn()) webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 
-// ================= الحجوزات وأكواد تفعيل الإيجار =================
-// طلب حجز (pending) -> الأدمن يؤكد ويولّد كود فريد (confirmed) -> المستخدم يدخل الكود فيبدأ العد (active) -> ينتهي (ended) + إشعارات.
-DB.orders=DB.orders||{};DB.on=DB.on||0;DB.adminDevices=DB.adminDevices||[];
-const PENDING_TTL=(+process.env.PENDING_TTL_HOURS||12)*36e5,CODE_TTL=(+process.env.CODE_TTL_HOURS||48)*36e5,ADMIN_URL=(process.env.ADMIN_URL||'').replace(/\/$/,'');
-const KINDS=['primary','primary_ps4','secondary'],liveSt=o=>['pending','confirmed','active'].includes(o.status);
-const admin=(req,res,next)=>adminOk(req)?next():res.status(401).json({error:'admin_auth'});
-const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''),fmtCode=c=>c?c.slice(0,4)+'-'+c.slice(4):null;
-const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',used=new Set(Object.values(DB.orders).map(o=>o.code).filter(Boolean));let c;do{c=Array.from(crypto.randomBytes(8),b=>A[b%A.length]).join('')}while(used.has(c));return c};
-const pubO=o=>({id:o.id,postId:o.postId,kind:o.kind,title:o.title,plat:o.plat,price:o.price,image:o.image,rentTime:o.rentTime,status:o.status,created:o.created,durationMs:o.durationMs||null,startedAt:o.startedAt||null,endsAt:o.endsAt||null,endedAt:o.endedAt||null,locked:!!(o.lockUntil&&o.lockUntil>Date.now())});
-const admO=o=>({...pubO(o),uid:o.uid,uname:o.uname,code:fmtCode(o.code),link:o.code?`${SITE_URL}/index.html#code=${fmtCode(o.code)}`:null,codeUsed:!!o.codeUsed,codeExp:o.codeExp||null,confirmedAt:o.confirmedAt||null});
-let fcm=null;try{if(process.env.FIREBASE_SERVICE_ACCOUNT){const fa=require('firebase-admin');fa.initializeApp({credential:fa.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)),databaseURL:process.env.FIREBASE_DATABASE_URL||'https://wesker-store-default-rtdb.firebaseio.com'});fcm=fa.messaging();fdb=fa.database()}}catch(e){console.error('Firebase init failed:',e.message)}
-async function sendFcm(token,m){try{await fcm.send({token,notification:{title:m.title,body:m.body},data:Object.fromEntries(Object.entries(m.data||{}).map(([k,v])=>[k,String(v)])),android:{priority:'high',notification:{channelId:'orders',tag:m.tag}}});return true}catch(e){return /not-registered|invalid-argument|invalid-registration/.test((e.code||'')+(e.message||''))?'dead':false}}
-async function pushAdmins(m){const dead=[];const w=pushOn()?DB.adminDevices.filter(d=>d.type==='web'):[],f=fcm?DB.adminDevices.filter(d=>d.type==='fcm'):[];
-  const payload=JSON.stringify({title:m.title,body:m.body,url:ADMIN_URL?`${ADMIN_URL}#order=${m.data.orderId}`:undefined,tag:`adm-${m.data.type}-${m.data.orderId}`,orderId:m.data.orderId,type:m.data.type,admin:1});
-  await Promise.all([...w.map(async d=>{try{await webpush.sendNotification(d.sub,payload,{TTL:86400,urgency:'high'})}catch(e){if(e.statusCode===404||e.statusCode===410)dead.push(d)}}),...f.map(async d=>{if(await sendFcm(d.token,{...m,tag:`adm-${m.data.type}-${m.data.orderId}`})==='dead')dead.push(d)})]);
-  if(dead.length){DB.adminDevices=DB.adminDevices.filter(d=>!dead.includes(d));save()}}
-async function pushUser(uid,m){if(!pushOn())return;const payload=JSON.stringify(m);const subs=DB.pushSubscriptions.filter(x=>x.uid===uid);let ch=false;
-  await Promise.all(subs.map(async sub=>{try{await webpush.sendNotification(sub,payload,{TTL:86400,urgency:'high'})}catch(e){if(e.statusCode===404||e.statusCode===410){DB.pushSubscriptions=DB.pushSubscriptions.filter(x=>x.endpoint!==sub.endpoint);ch=true}}}));if(ch)save()}
-function finish(o,why){o.status='ended';o.endedAt=Date.now();save();
-  pushUser(o.uid,{title:'انتهى الإيجار',body:`انتهى إيجار حساب ${o.title}`,url:`${SITE_URL}/index.html#orders`,tag:'order-'+o.id}).catch(()=>{});
-  pushAdmins({title:'انتهى حجز',body:`${o.title} · ${o.uname} (${o.id})`,data:{type:'ended',orderId:o.id}}).catch(()=>{})}
-function tick(){if(!fbReady)return;const n=Date.now();let ch=false;for(const o of Object.values(DB.orders)){
-  if(o.status==='active'&&o.endsAt<=n)finish(o);
-  else if((o.status==='pending'&&n-o.created>PENDING_TTL)||(o.status==='confirmed'&&o.codeExp<n)){o.status='expired';o.endedAt=n;ch=true}}
-  if(ch)save()}
-setInterval(tick,15000);
-app.get('/holds',(req,res)=>{const h={};for(const o of Object.values(DB.orders)){if(!liveSt(o))continue;h[o.postId+':'+o.kind]=o.status==='active'?{s:'active',until:o.endsAt}:{s:'pending'}}res.json({now:Date.now(),holds:h})});
-app.post('/orders',auth,async(req,res)=>{const b=req.body||{},kind=String(b.kind||''),pid=String(b.postId||'').slice(0,60);
-  if(!pid||!KINDS.includes(kind))return res.status(400).json({error:'bad'});
-  if(!limit('o'+req.u.id,6,36e5))return res.status(429).json({error:'slow'});
-  const posts=await loadPostsCache();let t={title:String(b.title||'').slice(0,80),plat:String(b.plat||'').slice(0,20),price:Math.max(0,+b.price||0),image:String(b.image||'').slice(0,300),rentTime:String(b.rentTime||'').slice(0,40)};
-  if(posts){const p=posts.find(x=>x.id===pid),a=p&&(p.accounts||[]).find(x=>x.kind===kind);if(!p||!a||!a.rent)return res.status(404).json({error:'notfound'});
-    if(a.status==='reserved'&&(!a.until||a.until>Date.now()||a.autoRelease===false))return res.status(409).json({error:'taken'});
-    t={title:p.title,plat:kind==='primary_ps4'?'PS4':(p.platform||[]).join('/'),price:a.rent,image:(p.images&&p.images[0])||'',rentTime:p.rentTime||''}}
-  const all=Object.values(DB.orders);
-  if(all.some(o=>liveSt(o)&&o.postId===pid&&o.kind===kind))return res.status(409).json({error:'taken'});
-  if(all.filter(o=>o.uid===req.u.id&&liveSt(o)).length>=3)return res.status(429).json({error:'limit'});
-  const id='R'+String(++DB.on).padStart(4,'0');const o=DB.orders[id]={id,uid:req.u.id,uname:req.u.name,postId:pid,kind,...t,status:'pending',created:Date.now(),code:null,tries:0};save();
-  pushAdmins({title:'طلب حجز جديد',body:`${o.title} · ${o.uname} (${id})`,data:{type:'new',orderId:id}}).catch(()=>{});
-  res.json({ok:true,order:pubO(o)})});
-app.get('/orders',auth,(req,res)=>res.json({now:Date.now(),orders:Object.values(DB.orders).filter(o=>o.uid===req.u.id).sort((a,b)=>b.created-a.created).map(pubO)}));
-app.post('/orders/:id/cancel',auth,(req,res)=>{const o=DB.orders[req.params.id];if(!o||o.uid!==req.u.id)return res.status(404).json({error:'notfound'});
-  if(!['pending','confirmed'].includes(o.status))return res.status(400).json({error:'state'});o.status='cancelled';o.endedAt=Date.now();save();res.json({ok:true})});
-app.post('/orders/:id/activate',auth,(req,res)=>{const o=DB.orders[req.params.id];if(!o||o.uid!==req.u.id)return res.status(404).json({error:'notfound'});
-  if(o.codeUsed||o.status==='active'||o.status==='ended')return res.status(409).json({error:'used'});
-  if(o.status!=='confirmed')return res.status(400).json({error:'notconfirmed'});
-  if(o.lockUntil&&o.lockUntil>Date.now())return res.status(429).json({error:'locked'});
-  if(o.codeExp<Date.now()){o.status='expired';o.endedAt=Date.now();save();return res.status(400).json({error:'expired'})}
-  const g=Buffer.from(normCode(req.body.code)),r=Buffer.from(o.code||'');
-  if(!g.length||g.length!==r.length||!crypto.timingSafeEqual(g,r)){o.tries=(o.tries||0)+1;let left=5-o.tries;if(o.tries>=5){o.lockUntil=Date.now()+15*6e4;o.tries=0;left=0}save();return res.status(400).json({error:'bad',left})}
-  o.status='active';o.codeUsed=true;o.startedAt=Date.now();o.endsAt=o.startedAt+o.durationMs;save();res.json({ok:true,now:Date.now(),order:pubO(o)})});
+/* ================= قاعدة البيانات: ملف محلي + Firebase Realtime Database (اختياري) ================= */
+// مع FIREBASE_SERVICE_ACCOUNT تُحفظ كل البيانات في Realtime Database (مسار site/) فلا تضيع عند إعادة تشغيل الاستضافة.
+const KEYS = ['n', 'users', 'reviews', 'views', 'favs', 'pushSubscriptions', 'notified', 'watchInit'];
+const fresh = () => ({ n: 0, users: {}, reviews: {}, views: {}, favs: {}, pushSubscriptions: [], notified: {}, watchInit: 0 });
+let DB = fresh(), fdb = null, fbTimer = null, fbReady = true; const fbSent = {};
+try { Object.assign(DB, JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'))); } catch (e) { /* أول تشغيل */ }
 
-// الأدمن يُنشئ حجزاً يدوياً: يحدد الحساب وعدد الأيام -> يظهر كود. يعطيه للشخص فيدخله في «طلباتي» ويبدأ العد عنده.
-app.post('/admin/orders',admin,async(req,res)=>{const b=req.body||{},kind=String(b.kind||''),pid=String(b.postId||'').slice(0,60);
-  if(!pid||!KINDS.includes(kind))return res.status(400).json({error:'bad'});
-  const d=Math.max(0,Math.min(365,+b.days||0)),h=Math.max(0,Math.min(23,+b.hours||0)),ms=(d*24+h)*36e5;if(ms<36e5)return res.status(400).json({error:'duration'});
-  const posts=await loadPostsCache();const p=posts&&posts.find(x=>x.id===pid),a=p&&(p.accounts||[]).find(x=>x.kind===kind);if(!p||!a)return res.status(404).json({error:'notfound'});
-  if(a.status==='reserved'&&(!a.until||a.until>Date.now()||a.autoRelease===false))return res.status(409).json({error:'taken'});
-  if(Object.values(DB.orders).some(o=>liveSt(o)&&o.postId===pid&&o.kind===kind))return res.status(409).json({error:'taken'});
-  const id='R'+String(++DB.on).padStart(4,'0');
-  const o=DB.orders[id]={id,uid:null,uname:'',postId:pid,kind,title:p.title,plat:kind==='primary_ps4'?'PS4':(p.platform||[]).join('/'),price:+a.rent||+a.sale||0,image:(p.images&&p.images[0])||'',rentTime:p.rentTime||'',status:'confirmed',created:Date.now(),confirmedAt:Date.now(),durationMs:ms,code:genCode(),codeExp:Date.now()+CODE_TTL,tries:0,manual:true};
-  save();res.json({ok:true,order:admO(o)})});
-// المستخدم يدخل الكود أو يفتح الرابط: lookup يعرض تفاصيل الحساب دون بدء العد، وredeem («متابعة») يبدأ الإيجار والعد.
-// الكود لحجز واحد ولمرة واحدة. 8 محاولات خاطئة خلال 15 دقيقة = قفل مؤقت.
-const rdFails=new Map(),RD_WIN=15*6e4,RD_MAX=8;
-const rdLocked=uid=>(rdFails.get(uid)||[]).filter(x=>Date.now()-x<RD_WIN).length>=RD_MAX;
-const rdFail=uid=>rdFails.set(uid,[...(rdFails.get(uid)||[]).filter(x=>Date.now()-x<RD_WIN),Date.now()]);
-function findUsable(req,res,code){
-  if(rdLocked(req.u.id)){res.status(429).json({error:'locked'});return null}
-  const c=normCode(code);if(c.length!==8){rdFail(req.u.id);res.status(400).json({error:'bad'});return null}
-  const o=Object.values(DB.orders).find(x=>x.code===c);
-  if(!o||(o.uid&&o.uid!==req.u.id)){rdFail(req.u.id);res.status(400).json({error:'bad'});return null}
-  if(o.codeUsed||o.status==='active'||o.status==='ended'){res.status(409).json({error:'used'});return null}
-  if(o.status!=='confirmed'){res.status(400).json({error:'bad'});return null}
-  if(o.codeExp<Date.now()){o.status='expired';o.endedAt=Date.now();save();res.status(400).json({error:'expired'});return null}
-  return o}
-app.get('/orders/lookup',auth,(req,res)=>{const o=findUsable(req,res,req.query.code);if(o)res.json({ok:true,order:pubO(o)})});
-app.post('/orders/redeem',auth,(req,res)=>{const o=findUsable(req,res,req.body.code);if(!o)return;
-  o.uid=req.u.id;o.uname=req.u.name;o.status='active';o.codeUsed=true;o.startedAt=Date.now();o.endsAt=o.startedAt+o.durationMs;save();
-  res.json({ok:true,now:Date.now(),order:pubO(o)})});
-// ----- إدارة (x-admin-key) -----
-app.get('/admin/orders',admin,(req,res)=>res.json({now:Date.now(),orders:Object.values(DB.orders).sort((a,b)=>b.created-a.created).slice(0,400).map(admO)}));
-app.post('/admin/orders/:id/confirm',admin,(req,res)=>{const o=DB.orders[req.params.id];if(!o||!['pending','confirmed'].includes(o.status))return res.status(400).json({error:'state'});
-  const d=Math.max(0,Math.min(365,+req.body.days||0)),h=Math.max(0,Math.min(23,+req.body.hours||0)),ms=(d*24+h)*36e5;if(ms<36e5)return res.status(400).json({error:'duration'});
-  o.durationMs=ms;o.code=genCode();o.codeExp=Date.now()+CODE_TTL;o.status='confirmed';o.confirmedAt=Date.now();o.tries=0;o.lockUntil=0;save();res.json({ok:true,order:admO(o)})});
-app.post('/admin/orders/:id/cancel',admin,(req,res)=>{const o=DB.orders[req.params.id];if(!o||!liveSt(o))return res.status(400).json({error:'state'});o.status='cancelled';o.endedAt=Date.now();save();res.json({ok:true})});
-app.post('/admin/orders/:id/end',admin,(req,res)=>{const o=DB.orders[req.params.id];if(!o||o.status!=='active')return res.status(400).json({error:'state'});finish(o);res.json({ok:true})});
-app.post('/admin/devices',admin,(req,res)=>{const b=req.body||{};
-  if(b.type==='fcm'&&typeof b.token==='string'&&b.token.length>20&&b.token.length<400){DB.adminDevices=DB.adminDevices.filter(d=>d.token!==b.token);DB.adminDevices.push({type:'fcm',token:b.token,at:Date.now()})}
-  else if(b.type==='web'&&b.sub&&/^https:\/\//.test(b.sub.endpoint||'')&&b.sub.keys){DB.adminDevices=DB.adminDevices.filter(d=>!(d.sub&&d.sub.endpoint===b.sub.endpoint));DB.adminDevices.push({type:'web',sub:{endpoint:b.sub.endpoint,keys:b.sub.keys},at:Date.now()})}
-  else return res.status(400).json({error:'bad'});save();res.json({ok:true,devices:DB.adminDevices.length})});
-app.delete('/admin/devices',admin,(req,res)=>{const k=String((req.body||{}).id||'');DB.adminDevices=DB.adminDevices.filter(d=>d.token!==k&&!(d.sub&&d.sub.endpoint===k));save();res.json({ok:true})});
-app.get('/health',(req,res)=>res.json({ok:true}));
+function normalize() {
+  for (const k of KEYS) if (DB[k] === undefined || DB[k] === null) DB[k] = fresh()[k];
+  if (!Array.isArray(DB.pushSubscriptions)) DB.pushSubscriptions = Object.values(DB.pushSubscriptions || {});
+  // ترحيل النظام القديم (دخول بالبريد + تقييمات وتعليقات منفصلة) إلى المراجعات الجديدة
+  for (const key of Object.keys(DB.users)) if (!DB.users[key].username) delete DB.users[key];
+  if (DB.comments || DB.ratings) {
+    for (const [pid, m] of Object.entries(DB.ratings || {})) for (const [uid, s] of Object.entries(m)) {
+      (DB.reviews[pid] = DB.reviews[pid] || {})[uid] = { stars: s, text: '', ts: Date.now(), legacy: true };
+    }
+    for (const [pid, arr] of Object.entries(DB.comments || {})) for (const c of [...arr].reverse()) {
+      const r = (DB.reviews[pid] = DB.reviews[pid] || {})[c.uid] = (DB.reviews[pid] || {})[c.uid] || { stars: 0, ts: c.ts, legacy: true };
+      r.text = c.text; r.ts = c.ts; r.legacyName = c.name;
+    }
+    delete DB.comments; delete DB.ratings;
+  }
+  rebuildIndex();
+}
+let BY_ID = {};
+function rebuildIndex() { BY_ID = {}; for (const u of Object.values(DB.users)) BY_ID[u.id] = u; }
 
-loadRentals().then(()=>app.listen(process.env.PORT||3000,()=>console.log('API up')));
+function save() {
+  fs.writeFile(DATA_FILE, JSON.stringify(DB), () => {});
+  if (fdb) queueSync();
+}
+function queueSync() {
+  if (fbTimer || !fbReady) return;
+  fbTimer = setTimeout(async () => {
+    fbTimer = null;
+    try {
+      const upd = {}, sent = {};
+      for (const k of KEYS) { const j = JSON.stringify(DB[k]); if (fbSent[k] !== j) { upd['site/' + k] = JSON.parse(j); sent[k] = j; } }
+      if (Object.keys(upd).length) { await fdb.ref().update(upd); Object.assign(fbSent, sent); }
+    } catch (e) { console.error('RTDB sync failed:', e.message); setTimeout(queueSync, 5000); }
+  }, 400);
+}
+async function initFirebase() {
+  if (!process.env.FIREBASE_SERVICE_ACCOUNT) return;
+  try {
+    const fa = require('firebase-admin');
+    fa.initializeApp({
+      credential: fa.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)),
+      databaseURL: process.env.FIREBASE_DATABASE_URL || 'https://wesker-store-default-rtdb.firebaseio.com'
+    });
+    fdb = fa.database(); fbReady = false;
+    const v = (await fdb.ref('site').once('value')).val();
+    if (v) { for (const k of KEYS) if (v[k] !== undefined) DB[k] = v[k]; for (const k of KEYS) fbSent[k] = JSON.stringify(DB[k] ?? fresh()[k]); }
+    normalize(); fbReady = true; queueSync();
+    console.log('Firebase RTDB متصل: بيانات الموقع محفوظة بشكل دائم');
+  } catch (e) { console.error('Firebase init failed:', e.message); process.exit(1); }
+}
+normalize();
+
+/* ================= إطار HTTP صغير (بدون express) ================= */
+const routes = [];
+const add = (method, path, ...handlers) => routes.push({
+  method, handlers,
+  re: new RegExp('^' + path.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '/?$')
+});
+const get = (p, ...h) => add('GET', p, ...h), post = (p, ...h) => add('POST', p, ...h),
+  put = (p, ...h) => add('PUT', p, ...h), del = (p, ...h) => add('DELETE', p, ...h);
+const origins = ORIGIN.split(',').map(s => s.trim()).filter(Boolean);
+function cors(req, res) {
+  const o = req.headers.origin;
+  if (origins.includes('*')) res.setHeader('Access-Control-Allow-Origin', '*');
+  else if (o && origins.includes(o)) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); }
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,x-admin-key');
+  res.setHeader('Access-Control-Max-Age', '86400');
+}
+function readBody(req, limit = 16 * 1024) {
+  return new Promise((resolve, reject) => {
+    let size = 0, over = false; const chunks = [];
+    req.on('data', c => { if (over) return; size += c.length; if (size > limit) { over = true; chunks.length = 0; reject(Object.assign(new Error('big'), { code: 413 })); } else chunks.push(c); });
+    req.on('end', () => { if (over) return; if (!chunks.length) return resolve({}); try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); } catch (e) { reject(Object.assign(new Error('json'), { code: 400 })); } });
+    req.on('error', reject);
+  });
+}
+const server = http.createServer(async (req, res) => {
+  cors(req, res);
+  res.status = n => { res.statusCode = n; return res; };
+  res.json = o => { if (!res.headersSent) { res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); } res.end(JSON.stringify(o)); };
+  req.get = h => req.headers[String(h).toLowerCase()];
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  req.ip = fwd || req.socket.remoteAddress || '';
+  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
+  const url = new URL(req.url, 'http://x'); req.path = url.pathname; req.query = Object.fromEntries(url.searchParams);
+  let hit = null;
+  for (const r of routes) { if (r.method !== req.method) continue; const m = r.re.exec(req.path); if (m) { hit = { r, params: m.groups || {} }; break; } }
+  if (!hit) return res.status(404).json({ error: 'notfound' });
+  req.params = hit.params;
+  try {
+    if (['POST', 'PUT', 'DELETE'].includes(req.method)) req.body = await readBody(req); else req.body = {};
+    let i = 0; const next = () => { const h = hit.r.handlers[i++]; if (h) return h(req, res, next); };
+    await next();
+  } catch (e) {
+    if (res.headersSent) return;
+    if (e.code === 413 || e.code === 400) { res.setHeader('Connection', 'close'); return res.status(e.code).json({ error: e.code === 413 ? 'big' : 'json' }); }
+    console.error(e); res.status(500).json({ error: 'server' });
+  }
+});
+
+/* ================= أدوات: توقيع الجلسات، تحديد المعدل ================= */
+const sign = b => crypto.createHmac('sha256', SECRET).update(b).digest('base64url');
+const token = id => { const b = Buffer.from(JSON.stringify({ id, exp: Date.now() + 90 * 864e5 })).toString('base64url'); return b + '.' + sign(b); };
+function userFrom(req) {
+  const h = (req.headers.authorization || '').slice(7), [b, s] = h.split('.');
+  if (!b || !s) return null;
+  const a = Buffer.from(s), c = Buffer.from(sign(b)); if (a.length !== c.length || !crypto.timingSafeEqual(a, c)) return null;
+  let p; try { p = JSON.parse(Buffer.from(b, 'base64url')); } catch (e) { return null; }
+  const u = BY_ID[p.id]; return !u || p.exp < Date.now() ? null : u;
+}
+const auth = (req, res, next) => { const u = userFrom(req); if (!u) return res.status(401).json({ error: 'auth' }); req.u = u; next(); };
+const hits = new Map();
+const limit = (k, max, ms) => { const n = Date.now(), a = (hits.get(k) || []).filter(x => n - x < ms); if (a.length >= max) { hits.set(k, a); return false; } a.push(n); hits.set(k, a); return true; };
+setInterval(() => { const n = Date.now(); for (const [k, a] of hits) { const f = a.filter(x => n - x < 36e5); if (f.length) hits.set(k, f); else hits.delete(k); } }, 6e5).unref();
+const adminOk = req => { const a = Buffer.from(String(req.get('x-admin-key') || '')), b = Buffer.from(String(ADMIN_NOTIFY_KEY || '')); return b.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b); };
+const admin = (req, res, next) => adminOk(req) ? next() : res.status(401).json({ error: 'admin_auth' });
+
+/* ================= الحسابات: اسم + يوزر + كلمة سر ================= */
+const USER_RE = /^[a-z0-9_]{3,20}$/, NAME_RE = /^[\p{L}\p{N}][\p{L}\p{N} _.\-]{1,29}$/u;
+const RESERVED = new Set(['admin', 'administrator', 'root', 'system', 'support', 'wesker', 'weskerstore', 'moderator', 'mod', 'owner', 'staff']);
+const pub = u => ({ id: u.id, name: u.name, username: u.username, created: u.created });
+const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(pw, salt, 64, (e, k) => e ? rej(e) : res(k)));
+const DUMMY_SALT = crypto.randomBytes(16);
+async function hashPw(pw) { const salt = crypto.randomBytes(16); return { salt: salt.toString('hex'), hash: (await scrypt(pw, salt)).toString('hex') }; }
+async function checkPw(u, pw) {
+  if (!u) { await scrypt(pw, DUMMY_SALT); return false; }   // يمنع كشف وجود اليوزر عبر زمن الاستجابة
+  const k = await scrypt(pw, Buffer.from(u.salt, 'hex')), h = Buffer.from(u.hash, 'hex');
+  return k.length === h.length && crypto.timingSafeEqual(k, h);
+}
+const cleanName = s => String(s || '').trim().replace(/\s+/g, ' ');
+const cleanUser = s => String(s || '').trim().toLowerCase();
+const goodPw = p => typeof p === 'string' && p.length >= 6 && p.length <= 64;
+
+get('/auth/check', (req, res) => {
+  if (!limit('chk' + req.ip, 40, 6e5)) return res.status(429).json({ error: 'slow' });
+  const u = cleanUser(req.query.username);
+  res.json({ valid: USER_RE.test(u), available: USER_RE.test(u) && !DB.users[u] && !RESERVED.has(u) });
+});
+post('/auth/register', async (req, res) => {
+  if (!limit('reg' + req.ip, 8, 36e5)) return res.status(429).json({ error: 'slow' });
+  const name = cleanName(req.body.name), username = cleanUser(req.body.username), password = req.body.password;
+  if (!NAME_RE.test(name)) return res.status(400).json({ error: 'name' });
+  if (!USER_RE.test(username)) return res.status(400).json({ error: 'username' });
+  if (!goodPw(password)) return res.status(400).json({ error: 'password' });
+  if (DB.users[username] || RESERVED.has(username)) return res.status(409).json({ error: 'taken' });
+  const { salt, hash } = await hashPw(password);
+  if (DB.users[username]) return res.status(409).json({ error: 'taken' });   // سباق متزامن
+  const u = DB.users[username] = { id: 'WK-' + String(++DB.n).padStart(6, '0'), name, username, salt, hash, created: Date.now() };
+  BY_ID[u.id] = u; save();
+  res.json({ token: token(u.id), user: pub(u) });
+});
+post('/auth/login', async (req, res) => {
+  const username = cleanUser(req.body.username), password = String(req.body.password || '');
+  if (!limit('li' + req.ip, 30, 6e5) || !limit('lu' + username, 10, 6e5)) return res.status(429).json({ error: 'slow' });
+  const u = USER_RE.test(username) ? DB.users[username] : null;
+  if (!(await checkPw(u, password.slice(0, 64)))) return res.status(401).json({ error: 'bad' });
+  res.json({ token: token(u.id), user: pub(u) });
+});
+get('/me', auth, (req, res) => res.json({ user: pub(req.u) }));
+post('/auth/password', auth, async (req, res) => {
+  if (!limit('pw' + req.u.id, 6, 36e5)) return res.status(429).json({ error: 'slow' });
+  const old = req.body.old, nw = req.body.next;
+  if (!goodPw(nw)) return res.status(400).json({ error: 'password' });
+  if (!(await checkPw(req.u, String(old || '').slice(0, 64)))) return res.status(401).json({ error: 'bad' });
+  Object.assign(req.u, await hashPw(nw)); save(); res.json({ ok: true });
+});
+
+/* ================= التقييمات والتعليقات (علنية القراءة، الكتابة للأعضاء) ================= */
+const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
+let LAST_POSTS = null;
+const postExists = id => !LAST_POSTS || LAST_POSTS.some(p => p.id === id);
+const nameOf = (uid, r) => { const u = BY_ID[uid]; return u ? { name: u.name, username: u.username } : { name: r.legacyName || 'عضو', username: '' }; };
+function summary(pid) {
+  const m = DB.reviews[pid] || {}, dist = [0, 0, 0, 0, 0]; let sum = 0, n = 0;
+  for (const r of Object.values(m)) if (r.stars >= 1) { dist[r.stars - 1]++; sum += r.stars; n++; }
+  return { avg: n ? sum / n : 0, n, dist };
+}
+get('/reviews/:id', (req, res) => {
+  const pid = req.params.id; if (!ID_RE.test(pid)) return res.status(400).json({ error: 'bad' });
+  const m = DB.reviews[pid] || {}, me = userFrom(req);
+  const items = Object.entries(m).map(([uid, r]) => ({ uid, ...nameOf(uid, r), stars: r.stars, text: r.text || '', ts: r.ts, edited: !!r.edited }))
+    .filter(x => x.stars || x.text).sort((a, b) => b.ts - a.ts).slice(0, 200);
+  res.json({ ...summary(pid), items, mine: me && m[me.id] ? { stars: m[me.id].stars, text: m[me.id].text || '', ts: m[me.id].ts } : null });
+});
+put('/reviews/:id', auth, (req, res) => {
+  const pid = req.params.id; if (!ID_RE.test(pid) || !postExists(pid)) return res.status(404).json({ error: 'notfound' });
+  const stars = Math.round(+req.body.stars), text = String(req.body.text || '').trim().replace(/\n{3,}/g, '\n\n').slice(0, 500);
+  if (!(stars >= 1 && stars <= 5)) return res.status(400).json({ error: 'stars' });
+  if (!limit('rv' + req.u.id, 30, 36e5)) return res.status(429).json({ error: 'slow' });
+  const m = DB.reviews[pid] = DB.reviews[pid] || {}, old = m[req.u.id];
+  m[req.u.id] = { stars, text, ts: Date.now(), ...(old && old.ts ? { edited: true } : {}) };
+  save(); res.json({ ok: true, ...summary(pid) });
+});
+del('/reviews/:id', auth, (req, res) => {
+  const m = DB.reviews[req.params.id]; if (!m || !m[req.u.id]) return res.status(404).json({ error: 'notfound' });
+  delete m[req.u.id]; if (!Object.keys(m).length) delete DB.reviews[req.params.id];
+  save(); res.json({ ok: true, ...summary(req.params.id) });
+});
+get('/my/reviews', auth, (req, res) => {
+  const out = []; for (const [pid, m] of Object.entries(DB.reviews)) if (m[req.u.id]) out.push({ postId: pid, stars: m[req.u.id].stars, text: m[req.u.id].text || '', ts: m[req.u.id].ts });
+  res.json({ reviews: out.sort((a, b) => b.ts - a.ts) });
+});
+let statsCache = { t: 0, v: null };
+get('/stats', (req, res) => {
+  if (Date.now() - statsCache.t > 5000) {
+    const ratings = {}; for (const pid of Object.keys(DB.reviews)) { const s = summary(pid); if (s.n) ratings[pid] = { avg: s.avg, n: s.n }; }
+    statsCache = { t: Date.now(), v: { views: DB.views, ratings } };
+  }
+  res.json(statsCache.v);
+});
+post('/view/:id', (req, res) => {
+  const id = req.params.id.slice(0, 40);
+  if (ID_RE.test(id) && limit('v' + req.ip + id, 1, 36e5)) { DB.views[id] = (DB.views[id] || 0) + 1; save(); }
+  res.json({ ok: true });
+});
+
+/* ================= المفضلة المرتبطة بالحساب ================= */
+get('/favs', auth, (req, res) => res.json({ ids: DB.favs[req.u.id] || [] }));
+put('/favs', auth, (req, res) => {
+  const ids = Array.isArray(req.body.ids) ? [...new Set(req.body.ids.map(String).filter(x => ID_RE.test(x)))].slice(0, 500) : null;
+  if (!ids) return res.status(400).json({ error: 'bad' });
+  if (!limit('fv' + req.u.id, 120, 36e5)) return res.status(429).json({ error: 'slow' });
+  if (ids.length) DB.favs[req.u.id] = ids; else delete DB.favs[req.u.id];
+  save(); res.json({ ok: true, ids });
+});
+
+/* ================= إشعارات المنشورات الجديدة (Web Push) =================
+   يصل الإشعار لكل شخص فعّل الإشعارات حتى والموقع مغلق (HTTPS + مفاتيح VAPID).
+   1) مراقب تلقائي: كل دقيقة يقرأ data/posts.json، وأي منشور جديد يُرسل له إشعار مرة واحدة فقط.
+   2) /push/notify: يستدعيه تطبيق الأدمن فور النشر (يمنع التكرار بحسب postId). */
+async function broadcast(msg) {
+  if (!pushOn()) return { sent: 0, expired: 0, total: 0 };
+  const payload = JSON.stringify(msg), subs = [...DB.pushSubscriptions]; let sent = 0, expired = 0;
+  const topic = String(msg.tag || 'wesker').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) || undefined;
+  for (let i = 0; i < subs.length; i += 50) {
+    await Promise.all(subs.slice(i, i + 50).map(async sub => {
+      try { await webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, payload, { TTL: 86400, urgency: 'high', topic }); sent++; }
+      catch (e) { if (e.statusCode === 404 || e.statusCode === 410) { DB.pushSubscriptions = DB.pushSubscriptions.filter(x => x.endpoint !== sub.endpoint); expired++; } }
+    }));
+  }
+  if (expired) save(); return { sent, expired, total: subs.length };
+}
+const money = n => Number(n).toLocaleString('en') + ' د.ع';
+function postMsg(p) {
+  const prices = (p.accounts || []).flatMap(a => [a.rent, a.sale]).filter(Boolean);
+  return {
+    title: 'حساب جديد: ' + String(p.title).slice(0, 60),
+    body: `${(p.platform || []).join('/')}${prices.length ? ' · من ' + money(Math.min(...prices)) : ''}`,
+    url: `${SITE_URL}/games/${p.id}.html`, image: p.images && p.images[0] ? (/^https?:/.test(p.images[0]) ? p.images[0] : `${SITE_URL}/${p.images[0]}`) : undefined,
+    postId: p.id, tag: 'wesker-' + p.id
+  };
+}
+async function notifyPost(p) { if (DB.notified[p.id]) return null; DB.notified[p.id] = 1; save(); return broadcast(postMsg(p)); }
+async function loadPostsCache() {
+  try { const r = await fetch(POSTS_URL + '?t=' + Date.now(), { headers: { 'Cache-Control': 'no-cache' } }); if (r.ok) { const j = await r.json(); LAST_POSTS = j.posts || []; } } catch (e) { /* يبقى آخر نسخة */ }
+  return LAST_POSTS;
+}
+let watching = false;
+async function watch() {
+  if (watching) return; watching = true;
+  try {
+    const posts = await loadPostsCache(); if (!posts) return;
+    if (!DB.watchInit) { posts.forEach(p => DB.notified[p.id] = 1); DB.watchInit = 1; save(); return; }   // أول تشغيل: لا إشعار عن القديم
+    if (!pushOn()) return;
+    const fr = posts.filter(p => !DB.notified[p.id]).sort((a, b) => (a.created || 0) - (b.created || 0));
+    for (const p of fr.slice(-5)) await notifyPost(p);
+    fr.slice(0, -5).forEach(p => DB.notified[p.id] = 1); if (fr.length) save();
+  } catch (e) { /* محاولة لاحقة */ } finally { watching = false; }
+}
+get('/push/public-key', (req, res) => pushOn() ? res.json({ publicKey: VAPID_PUBLIC_KEY }) : res.status(503).json({ error: 'push_not_configured' }));
+post('/push/subscribe', (req, res) => {
+  if (!pushOn()) return res.status(503).json({ error: 'push_not_configured' });
+  if (!limit('ps' + req.ip, 30, 6e5)) return res.status(429).json({ error: 'slow' });
+  const sub = req.body || {};
+  if (!sub.endpoint || !/^https:\/\//.test(sub.endpoint) || String(sub.endpoint).length > 600 || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) return res.status(400).json({ error: 'subscription' });
+  DB.pushSubscriptions = DB.pushSubscriptions.filter(x => x.endpoint !== sub.endpoint);
+  const who = userFrom(req);
+  DB.pushSubscriptions.push({ endpoint: sub.endpoint, expirationTime: sub.expirationTime || null, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth }, at: Date.now(), uid: who ? who.id : null });
+  if (DB.pushSubscriptions.length > 200000) DB.pushSubscriptions.shift();
+  save(); res.json({ ok: true });
+});
+del('/push/subscribe', (req, res) => {
+  const ep = String(req.body && req.body.endpoint || '');
+  DB.pushSubscriptions = DB.pushSubscriptions.filter(x => x.endpoint !== ep); save(); res.json({ ok: true });
+});
+get('/push/stats', admin, (req, res) => res.json({ subscribers: DB.pushSubscriptions.length, watching: pushOn(), site: SITE_URL, users: Object.keys(DB.users).length }));
+post('/push/notify', admin, async (req, res) => {
+  if (!pushOn()) return res.status(503).json({ error: 'push_not_configured' });
+  const b = req.body || {}, url = String(b.url || SITE_URL + '/').slice(0, 500);
+  if (!url.startsWith(SITE_URL + '/')) return res.status(400).json({ error: 'url' });
+  const msg = {
+    title: String(b.title || 'WESKER STORE').slice(0, 80), body: String(b.body || 'تم نشر حساب جديد').slice(0, 140), url,
+    postId: String(b.postId || '').slice(0, 60), tag: 'wesker-' + (String(b.postId || '') || Date.now()),
+    image: /^https:\/\//.test(b.image || '') ? String(b.image).slice(0, 500) : undefined
+  };
+  const delay = Math.max(0, Math.min(300, +b.delay || 0));
+  const go = async () => { if (msg.postId) { if (DB.notified[msg.postId]) return { skipped: true }; DB.notified[msg.postId] = 1; save(); } return broadcast(msg); };
+  if (delay) { setTimeout(() => go().catch(() => {}), delay * 1000); return res.json({ ok: true, scheduled: delay, total: DB.pushSubscriptions.length }); }
+  res.json({ ok: true, ...await go() });
+});
+get('/health', (req, res) => res.json({ ok: true }));
+
+/* ================= تشغيل ================= */
+module.exports = { server, DB, _test: { watch, broadcast, notifyPost } };
+if (require.main === module) {
+  initFirebase().then(() => {
+    server.listen(PORT, () => console.log('WESKER API up on', PORT));
+    setInterval(watch, 60000).unref(); setTimeout(watch, 5000).unref();
+  });
+}
