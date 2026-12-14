@@ -5,7 +5,7 @@ primary:"أساسي",secondary:"ثانوي",accounts:"الحسابات المت�
 supText:"للدعم والاستفسار تواصل معنا على واتساب.",chat:"تواصل واتساب",account:"حسابي",logout:"تسجيل الخروج",
 sec:"ث",wait:"يرجى الانتظار...",yourId:"رقم حسابك",copy:"نسخ",copied:"تم النسخ",
 howTitle:"طريقة تسجيل الدخول",
-steps:["افتح موقع mohmal.com من الزر أدناه.","انسخ البريد المؤقت الذي يظهر لك في الموقع.","الصقه في الخانة هنا ثم اضغط «إرسال الكود».","ارجع إلى mohmal وافتح الرسالة الجديدة وانسخ الكود (6 أرقام).","اكتب الكود هنا، واختر اسماً لحسابك.","يظهر لك رقم حساب خاص بك تلقائياً."],
+
 
 writeComment:"اكتب تعليقك...",post:"نشر",del:"حذف",locked:"التعليقات والتقييم للأعضاء",lockedTxt:"سجّل الدخول لقراءة التعليقات وكتابة تعليق وتقييم الحساب.",noComments:"لا توجد تعليقات بعد.",delConfirm:"حذف التعليق؟",tooFast:"انتظر قليلاً قبل التعليق مجدداً",
 rate:"قيّم الحساب",yourRating:"تقييمك",ratings:"تقييم",gFail:"حدث خطأ، حاول مرة أخرى",prev:"السابق",next:"التالي"},
@@ -15,7 +15,7 @@ primary:"Primary",secondary:"Secondary",accounts:"Available accounts",avail:"Ava
 supText:"For support, message us on WhatsApp.",chat:"WhatsApp chat",account:"My account",logout:"Log out",
 sec:"s",wait:"Please wait...",yourId:"Your account ID",copy:"Copy",copied:"Copied",
 howTitle:"How to log in",
-steps:["Open mohmal.com using the button below.","Copy the temporary email shown there.","Paste it here and tap “Send code”.","Go back to mohmal, open the new message and copy the 6-digit code.","Enter the code here and choose an account name.","You get your own account ID automatically."],
+
 
 writeComment:"Write your comment...",post:"Post",del:"Delete",locked:"Members only",lockedTxt:"Log in to read comments, write one and rate the account.",noComments:"No comments yet.",delConfirm:"Delete this comment?",tooFast:"Wait a moment before commenting again",
 rate:"Rate this account",yourRating:"Your rating",ratings:"ratings",gFail:"Something went wrong, try again",prev:"Prev",next:"Next"}};

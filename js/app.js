@@ -52,4 +52,5 @@ const hashRoute=()=>{let h=location.hash.slice(1);
   if(h==='fav'||h==='orders'){if(h==='fav')PR.tab='fav';h='me';history.replaceState(null,'',location.pathname+location.search+'#me')}
   if(h==='home'||h==='categories')Object.assign(F,{q:'',plat:'',g:'',sort:'',mode:''});S.route=['cart','set','sup','me','offers'].includes(h)?h:'home';window._rr=1;view();window._rr=0;if(h==='categories')filterSheet()};
 addEventListener('hashchange',hashRoute);
+if(typeof PR==='undefined'||typeof RV==='undefined'||typeof AUTH.sheet!=='function'){document.body.insertAdjacentHTML('afterbegin','<div style="position:relative;z-index:99;padding:14px;text-align:center;background:#7a0b10;color:#fff;font:600 14px/1.6 system-ui">ملفات الموقع غير محدّثة بالكامل. ارفع كل ملفات المجلد (js و css و index.html) ثم حدّث الصفحة بقوة (Ctrl+Shift+R) أو امسح بيانات الموقع.</div>')}
 (async()=>{await Promise.all([loadPosts(),loadStats(),SL.load(),OFR.load()]);initNotifications();hashRoute();AUTH.init().then(()=>{if(S.route==='me')view()})})();
