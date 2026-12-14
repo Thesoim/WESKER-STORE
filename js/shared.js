@@ -2,12 +2,12 @@
 const $=s=>document.querySelector(s);
 const BASE=window.BASE||'';
 const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const S={lang:ls.get('lang','ar'),fav:ls.get('fav',[]),cart:ls.get('cart',[]),orders:ls.get('orders',[]),route:'home',hiddenPins:(Array.isArray(ls.get('hiddenPins',[]))?ls.get('hiddenPins',[]):[])};
+const S={lang:ls.get('lang','ar'),fav:ls.get('fav',[]),cart:ls.get('cart',[]),route:'home',hiddenPins:(Array.isArray(ls.get('hiddenPins',[]))?ls.get('hiddenPins',[]):[])};
 const t=k=>(I18N[S.lang]||I18N.ar)[k]||k;
 const price=n=>Number(n).toLocaleString('en')+' '+t('iqd');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeImg=u=>/^https:\/\/[^"'<>\s]+$/.test(u||'')?u:'';
-const save=()=>{ls.set('fav',S.fav);ls.set('cart',S.cart);ls.set('orders',S.orders);ls.set('lang',S.lang)};
+const save=()=>{ls.set('fav',S.fav);ls.set('cart',S.cart);ls.set('lang',S.lang)};
 const wa=m=>`https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(m)}`;
 function toast(m){let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';document.body.appendChild(d)}d.textContent=m;d.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>d.className='',2200)}
 /* ---- data ---- */
@@ -29,7 +29,7 @@ const find=id=>POSTS.find(p=>p.id===id);
 function addToCart(p,i,ty){const a=p.accounts[i];S.cart.push({title:p.title,kind:a.kind,type:ty,price:a[ty]});save();chrome();toast(p.title+' ✓')}
 function orderMsg(p,a,ty){return `WESKER STORE\n${p.title} (${plats(p)})\n${t(a.kind==='primary_ps4'?'primaryPs4':a.kind)} - ${t(ty==='rent'?'rentBtn':'buyBtn')}: ${price(a[ty])}${ty==='rent'&&p.rentTime?'\n'+t('rentTime')+': '+p.rentTime:''}\n${location.href.split('#')[0]}`}
 function checkout(){const items=S.cart.map(c=>`${c.title} (${t(c.kind==='primary_ps4'?'primaryPs4':c.kind)}, ${t(c.type==='rent'?'rentBtn':'buyBtn')}) - ${price(c.price)}`);const total=S.cart.reduce((s,c)=>s+c.price,0);
-  S.orders.unshift({date:new Date().toLocaleString(),items:items.join(' | '),total});S.cart=[];save();const a=document.createElement('a');a.href=wa('WESKER STORE\n'+items.join('\n')+'\n'+t('total')+': '+price(total));a.target='_blank';a.rel='noopener';a.click()}
+  S.cart=[];save();const a=document.createElement('a');a.href=wa('WESKER STORE\n'+items.join('\n')+'\n'+t('total')+': '+price(total));a.target='_blank';a.rel='noopener';a.click()}
 /* ---- chrome ---- */
 function chrome(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';

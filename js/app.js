@@ -32,7 +32,7 @@ function view(){chrome();const A=$('#app'),r=S.route;
     const q=$('#q');q.oninput=e=>{F.q=e.target.value;refresh()};q.onfocus=()=>{F.sf=true;$('#sf').hidden=false}}
   else if(r==='cart'){const tot=S.cart.reduce((s,c)=>s+c.price,0);
     A.innerHTML=`<h2>${t('cart')}</h2>`+(S.cart.length?S.cart.map((c,i)=>`<div class="line"><span>${esc(c.title)}<br><small class="p">${t(c.kind==='primary_ps4'?'primaryPs4':c.kind)} · ${t(c.type==='rent'?'rentBtn':'buyBtn')}</small></span><span>${price(c.price)} <button class="btn ic" data-rm="${i}">${IC.x}</button></span></div>`).join('')+`<div class="line"><b>${t('total')}</b><b>${price(tot)}</b></div><button class="btn red wa" data-act="checkout">${IC.wa}${t('order')}</button><button class="btn wa" data-act="clear">${t('clear')}</button>`:`<p class="empty">${t('cartEmpty')}</p>`)
-    +`<h2 style="margin-top:20px">${t('orders')}</h2>`+(S.orders.length?S.orders.map(o=>`<div class="line"><span>${esc(o.date)}<br><small class="p">${esc(o.items)}</small></span><span>${price(o.total)}</span></div>`).join(''):`<p class="empty">${t('noOrders')}</p>`)}
+    }
   else if(r==='set')A.innerHTML=`<h2>${t('set')}</h2><b style="display:block;margin:12px 0 6px">${t('lang')}</b><div class="chips"><button data-lang="ar" class="${S.lang==='ar'?'on':''}">العربية</button><button data-lang="en" class="${S.lang==='en'?'on':''}">English</button></div>${NF.settingsHTML()}`;
   else if(r==='me')PR.view(A);
   else if(r==='offers')OFR.view(A);
@@ -49,7 +49,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-plat],[dat
   if(D.act==='filter')filterSheet();
   if(D.act==='reset'){Object.assign(F,{plat:'',g:'',sort:'',mode:''});refresh();filterSheet()}});
 const hashRoute=()=>{let h=location.hash.slice(1);
-  if(h==='fav'||h==='orders'){if(h==='fav')PR.tab='fav';h='me';history.replaceState(null,'',location.pathname+location.search+'#me')}
+  if(h==='fav'){PR.tab='fav';h='me';history.replaceState(null,'',location.pathname+location.search+'#me')}
   if(h==='home'||h==='categories')Object.assign(F,{q:'',plat:'',g:'',sort:'',mode:''});S.route=['cart','set','sup','me','offers'].includes(h)?h:'home';window._rr=1;view();window._rr=0;if(h==='categories')filterSheet()};
 addEventListener('hashchange',hashRoute);
 if(typeof PR==='undefined'||typeof RV==='undefined'||typeof AUTH.sheet!=='function'){document.body.insertAdjacentHTML('afterbegin','<div style="position:relative;z-index:99;padding:14px;text-align:center;background:#7a0b10;color:#fff;font:600 14px/1.6 system-ui">ملفات الموقع غير محدّثة بالكامل. ارفع كل ملفات المجلد (js و css و index.html) ثم حدّث الصفحة بقوة (Ctrl+Shift+R) أو امسح بيانات الموقع.</div>')}
