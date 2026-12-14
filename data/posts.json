@@ -1,5 +1,5 @@
 {
- "updated": 1797226923343,
+ "updated": 1797233585691,
  "posts": [
   {
    "id": "pmxgrnla1ew0",
@@ -2914,11 +2914,15 @@
     }
    ],
    "created": 1796592474407,
-   "updated": 1797225298220,
+   "updated": 1797233585016,
    "by": "Thesoim",
    "completionTime": "",
    "endings": "",
-   "pinGenres": []
+   "pinGenres": [],
+   "trailer": {
+    "url": "media/trailers/pmxccrr3cwdv-mxmygpu5.mp4",
+    "sec": 4
+   }
   },
   {
    "id": "pmxccgp1x7s2",
