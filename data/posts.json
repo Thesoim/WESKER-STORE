@@ -1,6 +1,51 @@
 {
- "updated": 1797243962744,
+ "updated": 1797244106608,
  "posts": [
+  {
+   "id": "pmxn4qgt6kpx",
+   "title": "DRAGON BALL XENOVERSE 1 & 2",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "أنمي"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "30 يوم",
+   "images": [
+    "images/posts/pmxn4qgt6kpx/mxn4qgt60.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797244105811,
+   "updated": 1797244105811,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxn4ne24sed",
    "title": "Fatal Frame 2: Crimson Butterfly  Remake",
