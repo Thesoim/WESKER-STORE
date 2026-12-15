@@ -1,5 +1,5 @@
 {
- "updated": 1797371118290,
+ "updated": 1797371131451,
  "posts": [
   {
    "id": "pmxp8baa2485",
@@ -30,7 +30,7 @@
      "status": "available",
      "until": null,
      "autoRelease": true,
-     "pinned": false
+     "pinned": true
     },
     {
      "kind": "primary_ps4",
@@ -39,7 +39,7 @@
      "status": "available",
      "until": null,
      "autoRelease": true,
-     "pinned": false
+     "pinned": true
     },
     {
      "kind": "secondary",
@@ -48,11 +48,11 @@
      "status": "available",
      "until": null,
      "autoRelease": true,
-     "pinned": false
+     "pinned": true
     }
    ],
    "created": 1797371053334,
-   "updated": 1797371053334,
+   "updated": 1797371130636,
    "by": "Thesoim"
   },
   {
