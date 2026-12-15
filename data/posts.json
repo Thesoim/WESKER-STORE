@@ -1,5 +1,5 @@
 {
- "updated": 1797369762793,
+ "updated": 1797369799641,
  "posts": [
   {
    "id": "pmxp7jcg36cf",
@@ -8,7 +8,9 @@
     "PS5",
     "PS4"
    ],
-   "genres": [],
+   "genres": [
+    "بكجات"
+   ],
    "pinGenres": [],
    "arabic": false,
    "story": "",
@@ -50,7 +52,7 @@
     }
    ],
    "created": 1797369746047,
-   "updated": 1797369761894,
+   "updated": 1797369797957,
    "by": "Thesoim"
   },
   {
