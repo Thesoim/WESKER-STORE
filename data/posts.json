@@ -1,6 +1,60 @@
 {
- "updated": 1797370568096,
+ "updated": 1797371054852,
  "posts": [
+  {
+   "id": "pmxp8baa2485",
+   "title": "Resident Evil 4 Gold Edition All DLC RESIDENT EVIL 7 biohazard Resident Evil 6 Resident Evil 5 resident evil 4 (2005) RESIDENT EVIL 3 Horizon Zero Dawn™ Resident Evil Revelations 2 Assassin's Creed® Origins Assassin's Creed® Odyssey",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "pinGenres": [],
+   "arabic": true,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25 يوم",
+   "images": [
+    "images/posts/pmxp8baa2485/mxp8baa20.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 10000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797371053334,
+   "updated": 1797371053334,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxp7jcg36cf",
    "title": "Grand Theft Auto V Premium Edition + online Street Fighter V Premium pass  Need for Speed™ Ultimate Bundle Need for Speed™",
