@@ -1,5 +1,5 @@
 {
- "updated": 1797371295015,
+ "updated": 1797371473064,
  "posts": [
   {
    "id": "pmxp8baa2485",
@@ -599,7 +599,7 @@
    "endings": "",
    "note": "",
    "color": "#c4121a",
-   "rentTime": "20",
+   "rentTime": "20 يوم",
    "images": [
     "images/posts/pmxgrgaigykq/mxgrgaig0.jpg"
    ],
@@ -633,7 +633,7 @@
     }
    ],
    "created": 1796858998500,
-   "updated": 1797371293719,
+   "updated": 1797371471882,
    "by": "Thesoim",
    "pinGenres": []
   },
