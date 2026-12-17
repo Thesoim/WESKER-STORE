@@ -1,5 +1,5 @@
 {
- "updated": 1797466438569,
+ "updated": 1797466459603,
  "posts": [
   {
    "id": "pmxqt3t0p1qi",
@@ -43,7 +43,7 @@
     },
     {
      "kind": "secondary",
-     "rent": 8000,
+     "rent": 10000,
      "sale": null,
      "status": "available",
      "until": null,
@@ -52,7 +52,7 @@
     }
    ],
    "created": 1797466437559,
-   "updated": 1797466437559,
+   "updated": 1797466458503,
    "by": "Thesoim"
   },
   {
