@@ -1,5 +1,5 @@
 {
- "updated": 1797465778923,
+ "updated": 1797465824917,
  "posts": [
   {
    "id": "pmxp8baa2485",
@@ -3886,7 +3886,7 @@
      "sale": null,
      "status": "reserved",
      "until": 1798801382259,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": true
     },
     {
@@ -3895,7 +3895,7 @@
      "sale": null,
      "status": "reserved",
      "until": 1799146982259,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": true
     },
     {
@@ -3909,7 +3909,7 @@
     }
    ],
    "created": 1796586573919,
-   "updated": 1797246182259,
+   "updated": 1797465823984,
    "by": "Thesoim",
    "completionTime": "",
    "endings": "",
