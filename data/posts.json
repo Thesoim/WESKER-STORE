@@ -1,6 +1,60 @@
 {
- "updated": 1797806504357,
+ "updated": 1797806953162,
  "posts": [
+  {
+   "id": "pmxwfu7x6rr4",
+   "title": "Ghost of Tsushima LEGENDS Marvel’s Spider-Man: Miles Morales  BATMAN™: ARKHAM KNIGHT Assassin's Creed Valhalla  GreedFall Vampyr Dakar Desert Rally Paquete Assassin’s Creed® Valhalla + Immortals Fenyx Rising™ Subnautica Fallout Shelter",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25 يوم",
+   "images": [
+    "images/posts/pmxwfu7x6rr4/mxwfu7x60.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 7000,
+     "sale": 25000,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 6000,
+     "sale": 22000,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 6000,
+     "sale": 22000,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797806952327,
+   "updated": 1797806952327,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxwfkmc6k9e",
    "title": "WWE 2K24 EA SPORTS™ UFC® 3 Sherlock Holmes: The Devil's Daughter Erica NHL® 23 pour PS5™ Air Conflicts: Pacific Carriers Outlast American Fugitive",
