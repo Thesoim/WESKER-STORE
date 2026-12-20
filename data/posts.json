@@ -1,6 +1,60 @@
 {
- "updated": 1797774749942,
+ "updated": 1797806504357,
  "posts": [
+  {
+   "id": "pmxwfkmc6k9e",
+   "title": "WWE 2K24 EA SPORTS™ UFC® 3 Sherlock Holmes: The Devil's Daughter Erica NHL® 23 pour PS5™ Air Conflicts: Pacific Carriers Outlast American Fugitive",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25",
+   "images": [
+    "images/posts/pmxwfkmc6k9e/mxwfkmc60.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797806503641,
+   "updated": 1797806503641,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxqtytknjp3",
    "title": "NBA 2K26 Standard Edition",
