@@ -1,5 +1,5 @@
 {
- "updated": 1797762126426,
+ "updated": 1797774749942,
  "posts": [
   {
    "id": "pmxqtytknjp3",
@@ -4244,8 +4244,8 @@
      "kind": "primary_ps4",
      "rent": 5000,
      "sale": null,
-     "status": "reserved",
-     "until": 1797765095535,
+     "status": "available",
+     "until": null,
      "autoRelease": true,
      "pinned": false
     },
