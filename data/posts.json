@@ -1,6 +1,60 @@
 {
- "updated": 1797821178813,
+ "updated": 1797822137590,
  "posts": [
+  {
+   "id": "pmxwovo2z18e",
+   "title": "RESIDENT EVIL 2 Deluxe Edition  UNCHARTED: The Nathan Drake Collection™ Resident Evil ASTRO BOT: RESCUE MISSION Detroit: Become Human™ Monster Hunter: World Deluxe Edition  Life Is Strange™ [ كامله] Assassin's Creed® IV Black Flag Escape Plan Don't Starve: Console Edition The Witcher 3: Wild Hunt remastered",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "25 يوم",
+   "images": [
+    "images/posts/pmxwovo2z18e/mxwovo2z0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 7000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797822136643,
+   "updated": 1797822136643,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxwob4piz9j",
    "title": "Red Dead Redemption 2   Minecraft Grand Theft Auto V Far Cry® 3 Classic Edition",
