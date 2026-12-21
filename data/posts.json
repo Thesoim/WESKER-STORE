@@ -1,6 +1,60 @@
 {
- "updated": 1797876836705,
+ "updated": 1797882465504,
  "posts": [
+  {
+   "id": "pmxxospx7pyf",
+   "title": "BioShock: Legacy Collection",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "شوتر"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "تتضمن ثلاثه اجزاء\nBioShock: Legacy Edition\nBioShock 2: Legacy Edition\nBioShock Infinite: Legacy Edition",
+   "color": "#c4121a",
+   "rentTime": "30 يوم",
+   "images": [
+    "images/posts/pmxxospx7pyf/mxxospx70.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797882464576,
+   "updated": 1797882464576,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxx833ipe2x",
    "title": "Elden Ring",
