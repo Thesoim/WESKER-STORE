@@ -1,5 +1,5 @@
 {
- "updated": 1797819355966,
+ "updated": 1797819371731,
  "posts": [
   {
    "id": "pmxwgjttjy5s",
@@ -4248,6 +4248,15 @@
      "pinned": false
     },
     {
+     "kind": "primary_ps4",
+     "rent": 5000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
      "kind": "secondary",
      "rent": 5000,
      "sale": null,
@@ -4258,7 +4267,7 @@
     }
    ],
    "created": 1796590719961,
-   "updated": 1797819354722,
+   "updated": 1797819370773,
    "by": "Thesoim",
    "pinGenres": [],
    "completionTime": "",
