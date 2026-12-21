@@ -1,51 +1,6 @@
 {
- "updated": 1797823441273,
+ "updated": 1797823511184,
  "posts": [
-  {
-   "id": "pmxwpnm9w8zv",
-   "title": "Grand Theft Auto V",
-   "platform": [
-    "PS5",
-    "PS4"
-   ],
-   "genres": [
-    "مغامرات"
-   ],
-   "pinGenres": [],
-   "arabic": false,
-   "story": "",
-   "completionTime": "",
-   "endings": "",
-   "note": "",
-   "color": "#c4121a",
-   "rentTime": "",
-   "images": [
-    "images/posts/pmxwpnm9w8zv/mxwpnm9w0.jpg"
-   ],
-   "accounts": [
-    {
-     "kind": "primary",
-     "rent": null,
-     "sale": 10000,
-     "status": "available",
-     "until": null,
-     "autoRelease": true,
-     "pinned": false
-    },
-    {
-     "kind": "secondary",
-     "rent": null,
-     "sale": 10000,
-     "status": "available",
-     "until": null,
-     "autoRelease": true,
-     "pinned": false
-    }
-   ],
-   "created": 1797823440415,
-   "updated": 1797823440415,
-   "by": "Thesoim"
-  },
   {
    "id": "pmxwpj6rq9sn",
    "title": "The Last of Us™ Remastered The Last of Us™ Part II Remas.. Resident Evil Code: Veronica X Resident Evil DAYS GONE Until Dawn™ Little Nightmares Wolfenstein® II: The New Colossus™ Quake I Quake II",
