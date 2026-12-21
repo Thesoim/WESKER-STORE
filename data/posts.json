@@ -1,5 +1,5 @@
 {
- "updated": 1797817727478,
+ "updated": 1797817935834,
  "posts": [
   {
    "id": "pmxwgjttjy5s",
@@ -3445,7 +3445,9 @@
    "platform": [
     "PS5"
    ],
-   "genres": [],
+   "genres": [
+    "سولز"
+   ],
    "arabic": false,
    "story": ".",
    "note": "",
@@ -3460,19 +3462,26 @@
      "rent": 9000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     },
     {
      "kind": "secondary",
      "rent": 8000,
      "sale": null,
      "status": "available",
-     "until": null
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
     }
    ],
    "created": 1796596127893,
-   "updated": 1796602526595,
-   "by": "Thesoim"
+   "updated": 1797817934625,
+   "by": "Thesoim",
+   "pinGenres": [],
+   "completionTime": "",
+   "endings": ""
   },
   {
    "id": "pmxceugadoya",
