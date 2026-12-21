@@ -1,5 +1,5 @@
 {
- "updated": 1797887344948,
+ "updated": 1797895326856,
  "posts": [
   {
    "id": "pmxxrpadx516",
@@ -4098,7 +4098,7 @@
      "sale": null,
      "status": "reserved",
      "until": 1797937780775,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": true
     },
     {
@@ -4112,7 +4112,7 @@
     }
    ],
    "created": 1796595329983,
-   "updated": 1797246580775,
+   "updated": 1797895325880,
    "by": "Thesoim",
    "completionTime": "",
    "endings": "",
