@@ -1,5 +1,5 @@
 {
- "updated": 1797876819676,
+ "updated": 1797876823703,
  "posts": [
   {
    "id": "pmxx833ipe2x",
@@ -3739,12 +3739,12 @@
      "sale": null,
      "status": "reserved",
      "until": 1799153410251,
-     "autoRelease": true,
+     "autoRelease": false,
      "pinned": false
     }
    ],
    "created": 1796596200996,
-   "updated": 1797857410252,
+   "updated": 1797876820621,
    "by": "Thesoim",
    "pinGenres": [],
    "completionTime": "",
