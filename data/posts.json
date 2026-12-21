@@ -1,6 +1,60 @@
 {
- "updated": 1797822375039,
+ "updated": 1797823234621,
  "posts": [
+  {
+   "id": "pmxwpj6rq9sn",
+   "title": "The Last of Us™ Remastered The Last of Us™ Part II Remas.. Resident Evil Code: Veronica X Resident Evil DAYS GONE Until Dawn™ Little Nightmares Wolfenstein® II: The New Colossus™ Quake I Quake II",
+   "platform": [
+    "PS5",
+    "PS4"
+   ],
+   "genres": [
+    "بكجات"
+   ],
+   "pinGenres": [],
+   "arabic": false,
+   "story": "",
+   "completionTime": "",
+   "endings": "",
+   "note": "",
+   "color": "#c4121a",
+   "rentTime": "20 يوم",
+   "images": [
+    "images/posts/pmxwpj6rq9sn/mxwpj6rq0.jpg"
+   ],
+   "accounts": [
+    {
+     "kind": "primary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "primary_ps4",
+     "rent": 6000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    },
+    {
+     "kind": "secondary",
+     "rent": 8000,
+     "sale": null,
+     "status": "available",
+     "until": null,
+     "autoRelease": true,
+     "pinned": false
+    }
+   ],
+   "created": 1797823233808,
+   "updated": 1797823233808,
+   "by": "Thesoim"
+  },
   {
    "id": "pmxwp0rvfjgo",
    "title": "Crash Bandicoot N. Sane Trilogy",
