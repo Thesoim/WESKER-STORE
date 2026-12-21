@@ -1,5 +1,5 @@
 {
- "updated": 1797808147593,
+ "updated": 1797814070288,
  "posts": [
   {
    "id": "pmxwgjttjy5s",
@@ -934,9 +934,9 @@
      "kind": "primary_ps4",
      "rent": 5000,
      "sale": null,
-     "status": "available",
-     "until": null,
-     "autoRelease": true,
+     "status": "reserved",
+     "until": 1800406069351,
+     "autoRelease": false,
      "pinned": false
     },
     {
@@ -950,7 +950,7 @@
     }
    ],
    "created": 1797244187834,
-   "updated": 1797244187834,
+   "updated": 1797814069351,
    "by": "Thesoim"
   },
   {
