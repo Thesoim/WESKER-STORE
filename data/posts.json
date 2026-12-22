@@ -1,5 +1,5 @@
 {
- "updated": 1797947699623,
+ "updated": 1797954733193,
  "posts": [
   {
    "id": "pmxxrpadx516",
@@ -4688,7 +4688,9 @@
    "platform": [
     "PS5"
    ],
-   "genres": [],
+   "genres": [
+    "Co-op"
+   ],
    "arabic": false,
    "story": ".",
    "note": "",
@@ -4718,10 +4720,11 @@
     }
    ],
    "created": 1796590441850,
-   "updated": 1796750039498,
+   "updated": 1797954732290,
    "by": "Thesoim",
    "completionTime": "",
-   "endings": ""
+   "endings": "",
+   "pinGenres": []
   },
   {
    "id": "pmxcb750xy9k",
