@@ -1,5 +1,5 @@
 {
- "updated": 1798722468766,
+ "updated": 1798734935084,
  "posts": [
   {
    "id": "pmy2sq8vtfls",
@@ -906,9 +906,9 @@
      "kind": "primary",
      "rent": 8000,
      "sale": null,
-     "status": "available",
-     "until": null,
-     "autoRelease": true,
+     "status": "reserved",
+     "until": 1800894933627,
+     "autoRelease": false,
      "pinned": false
     },
     {
@@ -931,7 +931,7 @@
     }
    ],
    "created": 1797466588510,
-   "updated": 1797807761267,
+   "updated": 1798734933628,
    "by": "Thesoim"
   },
   {
